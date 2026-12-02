@@ -1,0 +1,5096 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Cisco Field Book — Engineering Library</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111c;--panel:#111c2c;--panel2:#142133;--border:#24354a;--text:#e3edf8;--muted:#9cacc1;--cyan:#53c8fa;--green:#78e5b5;--accent:var(--cyan);font-family:Inter,Segoe UI,system-ui,-apple-system,sans-serif;font-size:15px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button{background:transparent;border:0}header{height:76px;position:sticky;top:0;z-index:20;background:#0d1725f5;backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:24px}.brand{display:flex;align-items:center;gap:12px;min-width:248px;text-align:left;padding:0}.logo{height:40px;width:40px;border-radius:11px;background:#102e41;border:1px solid #28546b;display:grid;place-items:center;color:var(--cyan)}.brand strong{font-size:15px;letter-spacing:.045em;display:block}.brand small{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.searchbox{display:flex;align-items:center;gap:10px;max-width:740px;flex:1;background:#0a1321;border:1px solid #30445b;border-radius:10px;padding:0 12px;color:var(--muted)}.searchbox:focus-within{border-color:var(--cyan)}.searchbox input{width:100%;height:43px;min-width:0;background:none;color:var(--text);border:0;outline:none!important}.searchbox kbd{font-family:inherit;font-size:11px;white-space:nowrap;border:1px solid var(--border);padding:3px 6px;border-radius:4px}.clear{font-size:20px;line-height:1;padding:2px 6px}.offline{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;font-weight:650;letter-spacing:.06em;color:#a6d9c2}.offline[hidden]{display:none}.offline.is-hosted{color:var(--cyan)}.offline.is-hosted .dot{background:var(--cyan);box-shadow:0 0 12px #53c8fa55}.dot{width:8px;height:8px;border-radius:50%;background:#78e5b5;box-shadow:0 0 12px #78e5b555}.layout{display:grid;grid-template-columns:282px minmax(0,1fr);min-height:calc(100vh - 76px)}aside{position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2b4057 transparent;background:#0e1826;border-right:1px solid var(--border);padding:18px 12px 30px}.navtop{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}.navlink{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:7px;color:var(--muted);font-size:13px}.navlink:hover,.navlink.active{background:#1b2c40;color:var(--text)}.navlink.active{box-shadow:inset 3px 0 var(--accent)}.navlabel{font-size:10px;font-weight:700;letter-spacing:.14em;color:#8da0b7;padding:0 12px 10px}.chapter{margin-bottom:4px}.chapter summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 9px;border-radius:7px;font-size:11px;letter-spacing:.04em;font-weight:700;line-height:1.4;color:var(--c)}.chapter summary::-webkit-details-marker{display:none}.chapter summary:hover{background:#17263a}.num{font-family:Consolas,monospace;font-size:10px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:4px;padding:2px 5px;flex-shrink:0}.chapter summary .chev{margin-left:auto;font-size:15px;transition:transform .15s}.chapter[open] summary .chev{transform:rotate(90deg)}.chapter .navlink{padding:8px 10px 8px 35px;font-size:12px;line-height:1.45}.main{width:100%;max-width:1350px;margin:auto;padding:35px 40px 65px;align-self:start;min-width:0}.crumb{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}.crumb button{padding:0;color:var(--muted)}.crumb button:hover{color:var(--cyan)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);font-weight:700;margin-bottom:10px}.hero{position:relative;overflow:hidden;padding:38px;border:1px solid #294158;border-radius:17px;background:linear-gradient(115deg,#14263a,#0d1b2d 72%);margin-bottom:24px}.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#5f9ac611 1px,transparent 1px),linear-gradient(90deg,#5f9ac611 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(90deg,transparent 25%,black)}.hero>*{position:relative;z-index:1}.hero h1{font-size:clamp(38px,6vw,65px);letter-spacing:-.06em;line-height:.98;margin:17px 0 18px;font-weight:780}.hero h1 span{color:var(--cyan)}.hero p{color:#b4c7da;max-width:580px;line-height:1.65}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0}.stat{padding:17px 18px;border:1px solid #294057;border-radius:10px;background:#0e1b2b}.stat b{font-size:27px;color:var(--cyan);font-variant-numeric:tabular-nums;display:block}.stat small{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.headline{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:28px 0 15px}.headline h2{margin:0;font-size:19px;letter-spacing:-.02em}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{min-width:0;text-align:left;display:block;position:relative;background:var(--panel);border:1px solid var(--border);padding:20px 20px 18px;border-radius:11px;transition:background .15s,border-color .15s}.tile:hover{background:#17273a;border-color:var(--c)}.tile .index{color:var(--c);font:12px Consolas,monospace;letter-spacing:.07em}.tile h3{margin:10px 0 9px;font-size:16px}.tile p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 13px}.tile .meta{color:var(--c);font-size:11px;display:flex;justify-content:space-between}.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button,.chip{font-size:12px;padding:8px 11px;background:#132235;border:1px solid var(--border);border-radius:7px;color:#c9d8e9}.quick button:hover,.chip:hover,.chip.active{border-color:var(--accent);color:var(--accent)}.topichead{border-bottom:1px solid var(--border);padding-bottom:22px;margin-bottom:19px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.topichead h1,.pagehead h1{font-size:clamp(27px,4vw,42px);line-height:1.12;letter-spacing:-.045em;margin:8px 0 12px}.submeta{color:var(--muted);font-size:12px}.starbig{border:1px solid var(--border);background:var(--panel);border-radius:9px;min-width:42px;height:42px;font-size:23px;color:var(--muted)}.starbig.on{color:#f3cf79}.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.jump a{background:#111e2f;border:1px solid var(--border);font-size:12px;padding:8px 12px;border-radius:6px;color:var(--muted)}.jump a:hover{color:var(--accent);border-color:var(--accent)}.section{margin:23px 0 29px;scroll-margin-top:94px}.section-title{font-size:12px;letter-spacing:.14em;font-weight:750;color:var(--accent);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:10px}.section-title .n{font:11px Consolas,monospace;color:var(--accent);border:1px solid var(--border);padding:4px 6px;border-radius:5px}.section-title .line{height:1px;flex:1;background:var(--border)}.infobox{border-radius:10px;border:1px solid var(--border);background:var(--panel);padding:13px 17px}.infobox ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.infobox li{line-height:1.5;font-size:13px;padding-left:14px;position:relative}.infobox li:before{content:"";position:absolute;left:0;top:.58em;width:5px;height:5px;border-radius:50%;background:var(--accent)}.infobox li.warn{color:#ffb5a7}.infobox li.warn:before{background:#ffb5a7}.group-title{font-size:13px;color:#c1d0e3;margin:18px 0 8px;font-weight:650}.commands{border:1px solid var(--border);border-radius:10px;overflow:hidden}.cmdrow{display:grid;grid-template-columns:minmax(155px, .75fr) minmax(210px,1.3fr) 38px;align-items:center;gap:15px;padding:12px 13px;background:#111c2c;border-bottom:1px solid #263449;min-width:0}.cmdrow:nth-child(even){background:#142032}.cmdrow:last-child{border-bottom:0}.action{font-size:13px;line-height:1.4;color:var(--text)}.mode{font-size:10px;letter-spacing:.025em;display:block;color:#a1b1c8;margin-top:5px}.code{font:12.5px/1.6 Consolas,"Cascadia Code","Liberation Mono",monospace;color:var(--green);overflow-wrap:anywhere;white-space:pre-wrap;min-width:0}.copy{display:grid;place-items:center;width:34px;height:34px;border:1px solid #30435a;border-radius:7px;color:#9eb0c7}.copy:hover{color:var(--green);border-color:var(--green);background:#173128}.copy.done{color:var(--green);border-color:var(--green)}.memo{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:10px;line-height:1.6}.memo h3{color:var(--accent);font-size:13px;margin:22px 0 8px}.memo h3:first-child{margin-top:0}.memo p{font-size:13px;margin:8px 0}.memo .warn{color:#ffb5a7}.memo pre{white-space:pre-wrap;color:var(--green);background:#0b1625;border-radius:7px;padding:12px;overflow-wrap:anywhere;font-size:12px}.tablewrap{overflow-x:auto;margin:12px 0}.memo table{border-collapse:collapse;width:100%;font-size:13px}.memo td,.memo th{border-bottom:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top}.memo th{color:#b8cde0;background:#1a293c;font-size:11px;letter-spacing:.04em}.memo tr:nth-child(even) td{background:#132034}.topiclist{display:grid;gap:8px}.topiccard{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:17px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;width:100%}.topiccard:hover{border-color:var(--accent)}.topiccard strong{display:block;font-size:15px}.topiccard small{color:var(--muted);font-size:12px;display:block;margin-top:5px}.topiccard .arrow{color:var(--accent)}.result{margin:15px 0 23px}.resulttitle{display:flex;align-items:center;gap:12px;margin-bottom:8px;text-align:left;padding:0}.resulttitle strong{font-size:16px;color:var(--c)}.resulttitle span{font-size:11px;color:var(--muted)}.empty{color:var(--muted);padding:30px 0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.note{font-size:11px;line-height:1.6;color:var(--muted);margin:24px 0 0}.prevnext{display:flex;gap:10px;justify-content:space-between;border-top:1px solid var(--border);padding-top:18px;margin-top:35px}.prevnext button{font-size:12px;color:var(--muted);padding:9px 11px;background:var(--panel);border:1px solid var(--border);border-radius:7px;text-align:left}.prevnext button:hover{color:var(--accent)}#toast{position:fixed;right:24px;bottom:24px;z-index:60;background:#16332b;border:1px solid #3c8767;border-radius:9px;padding:12px 18px;color:#bbf6d8;font-size:13px;box-shadow:0 8px 40px #0005}#toast[hidden],.clear[hidden]{display:none}.mobilemenu{display:none}.scrim{display:none}.svgicon{width:18px;height:18px;flex-shrink:0}.pagehead p{color:var(--muted);font-size:13px}.chapterlist{margin:20px 0}.chapterlist h2{font-size:13px;color:var(--c);letter-spacing:.05em}.nomatch{font-size:13px;color:var(--muted);padding:8px 0}
+@media(max-width:1020px){header{padding:0 16px;gap:14px}.brand{min-width:0}.brand small{display:none}.offline{display:none}.main{padding:28px 24px 50px}.layout{grid-template-columns:248px minmax(0,1fr)}.cmdrow{grid-template-columns:minmax(120px,.8fr) minmax(150px,1fr) 34px;gap:10px}.hero{padding:26px}}@media(max-width:760px){header{height:64px;gap:10px;padding:0 11px}.brand .logo{width:32px;height:32px}.brand strong{display:none}.mobilemenu{display:grid;place-items:center;width:32px;height:36px;padding:0}.searchbox kbd{display:none}.searchbox input{height:37px;font-size:13px}.layout{display:block;min-height:calc(100vh - 64px)}aside{position:fixed;left:0;top:64px;bottom:0;height:calc(100dvh - 64px);width:min(300px,85vw);transform:translateX(-105%);transition:transform .18s;z-index:30}.menuopen aside{transform:translateX(0)}.menuopen .scrim{display:block;position:fixed;inset:64px 0 0;background:#0009;z-index:25}.main{padding:22px 15px 45px}.hero{padding:22px}.tiles{grid-template-columns:1fr}.stat{padding:12px 10px}.stat b{font-size:23px}.stat small{font-size:9px}.cmdrow{grid-template-columns:minmax(0,1fr) 34px;gap:6px 12px;padding:12px}.cmdrow .action{grid-column:1;grid-row:1}.cmdrow .code{grid-column:1;grid-row:2}.cmdrow .copy{grid-column:2;grid-row:1/3}.section{scroll-margin-top:80px}.topichead{gap:12px}.memo{padding:12px}.stats{gap:7px}.crumb{font-size:11px}.resulttitle{flex-wrap:wrap;gap:5px}.prevnext button{max-width:50%}}@media print{header,aside,.scrim,.copy,.starbig,.jump,.prevnext,#toast{display:none!important}.layout{display:block}.main{max-width:none;padding:0}.cmdrow,.infobox,.memo{break-inside:avoid}body{background:white;color:black}.code{color:#075b34}.cmdrow,.infobox,.memo{background:white!important;color:black}.action,.mode,.submeta,.section-title,.group-title,.infobox li{color:black!important}.topichead h1{color:black}}
+</style></head><body>
+<header><button class="mobilemenu" id="menu" aria-label="Ouvrir le menu" aria-expanded="false"><svg class="svgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button class="brand" data-go="home" aria-label="Accueil Cisco Field Book"><span class="logo"><svg width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 16h10m0 0 10-9m-10 9 10 9"/><circle cx="6" cy="16" r="3" fill="#102e41"/><circle cx="16" cy="16" r="3" fill="#102e41"/><circle cx="26" cy="7" r="3" fill="#102e41"/><circle cx="26" cy="25" r="3" fill="#102e41"/></svg></span><span><strong>CISCO FIELD BOOK</strong><small>Engineering library</small></span></button><div class="searchbox"><svg class="svgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" aria-label="Rechercher une commande ou une fiche" placeholder="Rechercher : ospf, VLAN, no ip domain-lookup…" autocomplete="off" spellcheck="false"><button id="clear" class="clear" hidden aria-label="Effacer la recherche">×</button><kbd>Ctrl K</kbd></div><div class="offline" id="hosting-status" hidden><span class="dot"></span><span id="hosting-label"></span></div></header>
+<div class="layout"><aside id="nav" aria-label="Navigation"></aside><div class="scrim" id="scrim"></div><main class="main" id="main" tabindex="-1"></main></div><div id="toast" role="status" hidden></div><noscript>Active JavaScript dans ton navigateur pour utiliser ce carnet local.</noscript>
+<script type="application/json" id="source-data">
+{
+  "chapters": [
+    {
+      "id": 1,
+      "title": "ADMINISTRATION DES ÉQUIPEMENTS",
+      "color": "#53c8fa"
+    },
+    {
+      "id": 2,
+      "title": "COMMUTATION L2",
+      "color": "#43d7c2"
+    },
+    {
+      "id": 3,
+      "title": "ADRESSAGE ET ROUTAGE L3",
+      "color": "#a5abff"
+    },
+    {
+      "id": 4,
+      "title": "REDONDANCE DES PASSERELLES",
+      "color": "#f5ba72"
+    },
+    {
+      "id": 5,
+      "title": "SERVICES RÉSEAU",
+      "color": "#64c9f0"
+    },
+    {
+      "id": 6,
+      "title": "SÉCURITÉ RÉSEAU",
+      "color": "#f79ba8"
+    },
+    {
+      "id": 7,
+      "title": "TUNNELS ET VPN",
+      "color": "#c6a7ff"
+    },
+    {
+      "id": 8,
+      "title": "QOS ET TÉLÉPHONIE",
+      "color": "#f3cf79"
+    },
+    {
+      "id": 9,
+      "title": "SUPERVISION ET DIAGNOSTIC",
+      "color": "#78d5a5"
+    },
+    {
+      "id": 10,
+      "title": "MÉMOS TECHNIQUES",
+      "color": "#a7bacf"
+    }
+  ],
+  "topics": [
+    {
+      "id": "p4",
+      "chapter": 1,
+      "title": "Modes IOS et interfaces",
+      "pages": [
+        4
+      ],
+      "infos": [
+        {
+          "text": "> : EXEC utilisateur | # : EXEC privilégié",
+          "warning": false
+        },
+        {
+          "text": "(config)# : configuration globale | (config-if)# : interface",
+          "warning": false
+        },
+        {
+          "text": "Le mode router varie selon le protocole : se reporter à chaque fiche (OSPF, EIGRP, BGP, RIP...).",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Passer en mode privilégié",
+          "mode": "EXEC >",
+          "command": "enable",
+          "group": "Modes de configuration"
+        },
+        {
+          "action": "Entrer en configuration globale",
+          "mode": "EXEC #",
+          "command": "configure terminal",
+          "group": "Modes de configuration"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Modes de configuration"
+        },
+        {
+          "action": "Revenir d’un niveau",
+          "mode": "CONFIG / SOUS-MODE",
+          "command": "exit",
+          "group": "Modes de configuration"
+        },
+        {
+          "action": "Revenir en mode privilégié",
+          "mode": "CONFIG / SOUS-MODE",
+          "command": "end",
+          "group": "Modes de configuration"
+        },
+        {
+          "action": "Sauvegarder la configuration",
+          "mode": "EXEC #",
+          "command": "copy running-config startup-config",
+          "group": "Modes de configuration"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Configuration d’interface"
+        },
+        {
+          "action": "Ajouter une description",
+          "mode": "INTERFACE",
+          "command": "description <texte>",
+          "group": "Configuration d’interface"
+        },
+        {
+          "action": "Activer l’interface",
+          "mode": "INTERFACE",
+          "command": "no shutdown",
+          "group": "Configuration d’interface"
+        },
+        {
+          "action": "Désactiver l’interface",
+          "mode": "INTERFACE",
+          "command": "shutdown",
+          "group": "Configuration d’interface"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les IP et états des interfaces",
+          "mode": "EXEC #",
+          "command": "show ip interface brief",
+          "group": ""
+        },
+        {
+          "action": "Afficher les détails de l’interface",
+          "mode": "EXEC #",
+          "command": "show interfaces <interface>",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration de l’interface",
+          "mode": "EXEC #",
+          "command": "show running-config interface <interface>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p5",
+      "chapter": 1,
+      "title": "Configuration de base",
+      "pages": [
+        5
+      ],
+      "infos": [
+        {
+          "text": "DNS : désactiver les recherches si elles ne sont pas nécessaires.",
+          "warning": false
+        },
+        {
+          "text": "Les réglages de ligne s’appliquent à la console ou aux VTY sélectionnées.",
+          "warning": false
+        },
+        {
+          "text": "exec-timeout 0 0 : désactive le délai d’inactivité (à éviter en production).",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Définir le nom de l’équipement",
+          "mode": "GLOBAL",
+          "command": "hostname <NOM>",
+          "group": "Identité et paramètres généraux"
+        },
+        {
+          "action": "Désactiver la résolution DNS",
+          "mode": "GLOBAL",
+          "command": "no ip domain-lookup",
+          "group": "Identité et paramètres généraux"
+        },
+        {
+          "action": "Configurer la bannière de connexion",
+          "mode": "GLOBAL",
+          "command": "banner motd #<MESSAGE>#",
+          "group": "Identité et paramètres généraux"
+        },
+        {
+          "action": "Sélectionner la console",
+          "mode": "GLOBAL",
+          "command": "line console 0",
+          "group": "Console et accès distant"
+        },
+        {
+          "action": "Sélectionner les lignes VTY",
+          "mode": "GLOBAL",
+          "command": "line vty <DEBUT> <FIN>",
+          "group": "Console et accès distant"
+        },
+        {
+          "action": "Éviter que les logs perturbent la saisie",
+          "mode": "LINE",
+          "command": "logging synchronous",
+          "group": "Console et accès distant"
+        },
+        {
+          "action": "Définir le délai d’inactivité",
+          "mode": "LINE",
+          "command": "exec-timeout <MINUTES> [<SECONDES>]",
+          "group": "Console et accès distant"
+        },
+        {
+          "action": "Définir le fuseau horaire",
+          "mode": "GLOBAL",
+          "command": "clock timezone <ZONE> <HEURES> [<MINUTES>]",
+          "group": "Horloge et sauvegarde"
+        },
+        {
+          "action": "Régler la date et l’heure",
+          "mode": "EXEC #",
+          "command": "clock set <HH:MM:SS> <JOUR> <MOIS> <ANNEE>",
+          "group": "Horloge et sauvegarde"
+        },
+        {
+          "action": "Horodater les logs",
+          "mode": "GLOBAL",
+          "command": "service timestamps log datetime msec localtime",
+          "group": "Horloge et sauvegarde"
+        },
+        {
+          "action": "Sauvegarder la configuration",
+          "mode": "EXEC #",
+          "command": "copy running-config startup-config",
+          "group": "Horloge et sauvegarde"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher la configuration active",
+          "mode": "EXEC #",
+          "command": "show running-config",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration sauvegardée",
+          "mode": "EXEC #",
+          "command": "show startup-config",
+          "group": ""
+        },
+        {
+          "action": "Afficher l’état des lignes",
+          "mode": "EXEC #",
+          "command": "show line",
+          "group": ""
+        },
+        {
+          "action": "Afficher les sessions ouvertes",
+          "mode": "EXEC #",
+          "command": "show users",
+          "group": ""
+        },
+        {
+          "action": "Afficher l’heure et sa source",
+          "mode": "EXEC #",
+          "command": "show clock detail",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p6",
+      "chapter": 1,
+      "title": "Comptes et mots de passe",
+      "pages": [
+        6
+      ],
+      "infos": [
+        {
+          "text": "secret : hachage irréversible ; type 9 (scrypt) si disponible.",
+          "warning": false
+        },
+        {
+          "text": "password 0 : saisie en clair ; type 7 : protection réversible faible.",
+          "warning": false
+        },
+        {
+          "text": "enable secret : accès privilégié.",
+          "warning": false
+        },
+        {
+          "text": "Ne pas utiliser password 0 ou type 7 comme protection de secrets. L’option algorithm-type scrypt dépend des versions ; confirmer avec « ? ».",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer un compte avec mot de passe en clair",
+          "mode": "GLOBAL",
+          "command": "username <NOM> privilege <NIVEAU> password 0 <MOT_DE_PASSE>",
+          "group": ""
+        },
+        {
+          "action": "Créer un compte avec mot de passe haché",
+          "mode": "GLOBAL",
+          "command": "username <NOM> privilege <NIVEAU> secret <MOT_DE_PASSE>",
+          "group": ""
+        },
+        {
+          "action": "Créer un compte avec hachage scrypt (type 9)",
+          "mode": "GLOBAL",
+          "command": "username <NOM> privilege <NIVEAU> algorithm-type scrypt secret <MOT_DE_PASSE>",
+          "group": ""
+        },
+        {
+          "action": "Définir le mot de passe privilégié",
+          "mode": "GLOBAL",
+          "command": "enable secret <MOT_DE_PASSE>",
+          "group": ""
+        },
+        {
+          "action": "Masquer les mots de passe en clair (type 7)",
+          "mode": "GLOBAL",
+          "command": "service password-encryption",
+          "group": ""
+        },
+        {
+          "action": "Supprimer un compte local",
+          "mode": "GLOBAL",
+          "command": "no username <NOM>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les comptes locaux",
+          "mode": "EXEC #",
+          "command": "show running-config | include ^username",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration AAA",
+          "mode": "EXEC #",
+          "command": "show running-config | section aaa",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p7",
+      "chapter": 1,
+      "title": "SSH",
+      "pages": [
+        7
+      ],
+      "infos": [
+        {
+          "text": "TCP 22 • SSHv2 • authentification locale ou AAA.",
+          "warning": false
+        },
+        {
+          "text": "Prérequis : IP de gestion joignable, compte local, clés RSA.",
+          "warning": false
+        },
+        {
+          "text": "Selon les équipements, le nombre de lignes VTY diffère. Si AAA new-model est actif, utiliser les listes AAA plutôt que juxtaposer des méthodes d’authentification.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Définir le nom de l’équipement",
+          "mode": "GLOBAL",
+          "command": "hostname <HOSTNAME>",
+          "group": "Configuration du serveur ssh (global)"
+        },
+        {
+          "action": "Définir le nom de domaine",
+          "mode": "GLOBAL",
+          "command": "ip domain-name <DOMAINE>",
+          "group": "Configuration du serveur ssh (global)"
+        },
+        {
+          "action": "Générer les clés RSA",
+          "mode": "GLOBAL",
+          "command": "crypto key generate rsa modulus <TAILLE_BITS>",
+          "group": "Configuration du serveur ssh (global)"
+        },
+        {
+          "action": "Activer SSHv2",
+          "mode": "GLOBAL",
+          "command": "ip ssh version 2",
+          "group": "Configuration du serveur ssh (global)"
+        },
+        {
+          "action": "Créer l’utilisateur local (de préférence avec secret)",
+          "mode": "GLOBAL",
+          "command": "username <NOM> privilege <NIVEAU> secret <MOT_DE_PASSE>",
+          "group": "Configuration du serveur ssh (global)"
+        },
+        {
+          "action": "Sélectionner les lignes VTY",
+          "mode": "GLOBAL",
+          "command": "line vty 0 15",
+          "group": "Lignes vty (mode global puis vty)"
+        },
+        {
+          "action": "Autoriser uniquement SSH",
+          "mode": "LINE VTY",
+          "command": "transport input ssh",
+          "group": "Lignes vty (mode global puis vty)"
+        },
+        {
+          "action": "Authentifier avec les comptes locaux",
+          "mode": "LINE VTY",
+          "command": "login local",
+          "group": "Lignes vty (mode global puis vty)"
+        },
+        {
+          "action": "Filtrer les accès VTY",
+          "mode": "LINE VTY",
+          "command": "access-class <ACL> in",
+          "group": "Lignes vty (mode global puis vty)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Vérifier l’état du serveur SSH",
+          "mode": "EXEC #",
+          "command": "show ip ssh",
+          "group": ""
+        },
+        {
+          "action": "Afficher les sessions SSH ouvertes",
+          "mode": "EXEC #",
+          "command": "show ssh",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration VTY",
+          "mode": "EXEC #",
+          "command": "show running-config | section line vty",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p8",
+      "chapter": 1,
+      "title": "AAA — méthodes locales",
+      "pages": [
+        8
+      ],
+      "infos": [
+        {
+          "text": "Authentication : identité • Authorization : droits • Accounting : journalisation.",
+          "warning": false
+        },
+        {
+          "text": "Repli local : serveur indisponible, pas refus d’identifiants.",
+          "warning": false
+        },
+        {
+          "text": "Une erreur AAA peut couper l’accès distant. Préserver la console, tester les méthodes et contrôler les privilèges avant la mise en service.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer l’architecture AAA",
+          "mode": "GLOBAL",
+          "command": "aaa new-model",
+          "group": ""
+        },
+        {
+          "action": "Définir une liste d’authentification locale",
+          "mode": "GLOBAL",
+          "command": "aaa authentication login <LISTE> local",
+          "group": ""
+        },
+        {
+          "action": "Définir une liste d’autorisation de session locale",
+          "mode": "GLOBAL",
+          "command": "aaa authorization exec <LISTE> local",
+          "group": ""
+        },
+        {
+          "action": "Sélectionner les lignes VTY",
+          "mode": "GLOBAL",
+          "command": "line vty 0 15",
+          "group": ""
+        },
+        {
+          "action": "Associer la liste d’authentification à la ligne",
+          "mode": "LINE VTY",
+          "command": "login authentication <LISTE>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher la configuration AAA",
+          "mode": "EXEC #",
+          "command": "show running-config | section aaa",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration VTY",
+          "mode": "EXEC #",
+          "command": "show running-config | section line vty",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p9",
+      "chapter": 1,
+      "title": "AAA — RADIUS",
+      "pages": [
+        9
+      ],
+      "infos": [
+        {
+          "text": "UDP 1812 : authentification | UDP 1813 : accounting.",
+          "warning": false
+        },
+        {
+          "text": "Groupe de serveurs nommé ; repli local possible.",
+          "warning": false
+        },
+        {
+          "text": "Pour les requêtes RADIUS, prévoir le bon chemin réseau et une source IP stable (interface/VRF) ; la syntaxe varie selon l’IOS XE.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer AAA",
+          "mode": "GLOBAL",
+          "command": "aaa new-model",
+          "group": "Déclarer le serveur (global)"
+        },
+        {
+          "action": "Créer un serveur RADIUS nommé",
+          "mode": "GLOBAL",
+          "command": "radius server <SERVEUR>",
+          "group": "Déclarer le serveur (global)"
+        },
+        {
+          "action": "Définir son adresse et les ports habituels",
+          "mode": "SERVEUR AAA",
+          "command": "address ipv4 <IP_RADIUS> auth-port 1812 acct-port 1813",
+          "group": "Déclarer le serveur (global)"
+        },
+        {
+          "action": "Définir le secret partagé (mode serveur)",
+          "mode": "SERVEUR AAA",
+          "command": "key <SECRET_PARTAGE>",
+          "group": "Déclarer le serveur (global)"
+        },
+        {
+          "action": "Créer un groupe de serveurs RADIUS (mode global)",
+          "mode": "GLOBAL",
+          "command": "aaa group server radius <GROUPE>",
+          "group": "Déclarer le serveur (global)"
+        },
+        {
+          "action": "Rattacher un serveur à ce groupe",
+          "mode": "GROUPE AAA",
+          "command": "server name <SERVEUR>",
+          "group": "Déclarer le serveur (global)"
+        },
+        {
+          "action": "Utiliser RADIUS, puis le compte local si serveur injoignable",
+          "mode": "GLOBAL",
+          "command": "aaa authentication login default group <GROUPE> local",
+          "group": "Authentification / vty (global / vty)"
+        },
+        {
+          "action": "Autoriser les sessions EXEC selon les réponses serveur",
+          "mode": "GLOBAL",
+          "command": "aaa authorization exec default group <GROUPE> local",
+          "group": "Authentification / vty (global / vty)"
+        },
+        {
+          "action": "Sélectionner les lignes VTY",
+          "mode": "GLOBAL",
+          "command": "line vty 0 15",
+          "group": "Authentification / vty (global / vty)"
+        },
+        {
+          "action": "Activer la liste AAA sur les VTY",
+          "mode": "LINE VTY",
+          "command": "login authentication default",
+          "group": "Authentification / vty (global / vty)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Vérifier les serveurs et groupes déclarés",
+          "mode": "EXEC #",
+          "command": "show running-config | section radius",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration AAA",
+          "mode": "EXEC #",
+          "command": "show running-config | section aaa",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p10",
+      "chapter": 1,
+      "title": "AAA — TACACS+",
+      "pages": [
+        10
+      ],
+      "infos": [
+        {
+          "text": "TCP 49 • administration et autorisation des commandes.",
+          "warning": false
+        },
+        {
+          "text": "Authentification, autorisation et accounting séparables.",
+          "warning": false
+        },
+        {
+          "text": "Tester avec un deuxième accès ouvert. Une stratégie d’autorisation trop stricte peut bloquer les commandes et l’accès distant.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer AAA",
+          "mode": "GLOBAL",
+          "command": "aaa new-model",
+          "group": "Serveur et groupe (global)"
+        },
+        {
+          "action": "Définir le serveur TACACS+",
+          "mode": "GLOBAL",
+          "command": "tacacs server <SERVEUR>",
+          "group": "Serveur et groupe (global)"
+        },
+        {
+          "action": "Configurer son adresse IP",
+          "mode": "SERVEUR AAA",
+          "command": "address ipv4 <IP_TACACS>",
+          "group": "Serveur et groupe (global)"
+        },
+        {
+          "action": "Configurer le secret partagé (mode serveur)",
+          "mode": "SERVEUR AAA",
+          "command": "key <SECRET_PARTAGE>",
+          "group": "Serveur et groupe (global)"
+        },
+        {
+          "action": "Créer un groupe TACACS+ (global)",
+          "mode": "GLOBAL",
+          "command": "aaa group server tacacs+ <GROUPE>",
+          "group": "Serveur et groupe (global)"
+        },
+        {
+          "action": "Ajouter le serveur au groupe (mode groupe)",
+          "mode": "GROUPE AAA",
+          "command": "server name <SERVEUR>",
+          "group": "Serveur et groupe (global)"
+        },
+        {
+          "action": "Authentifier les administrateurs, repli local",
+          "mode": "GLOBAL",
+          "command": "aaa authentication login default group <GROUPE> local",
+          "group": "Méthodes aaa (global)"
+        },
+        {
+          "action": "Autoriser l’ouverture d’une session EXEC",
+          "mode": "GLOBAL",
+          "command": "aaa authorization exec default group <GROUPE> local",
+          "group": "Méthodes aaa (global)"
+        },
+        {
+          "action": "Autoriser les commandes privilégiées niveau 15",
+          "mode": "GLOBAL",
+          "command": "aaa authorization commands 15 default group <GROUPE> local",
+          "group": "Méthodes aaa (global)"
+        },
+        {
+          "action": "Journaliser les commandes niveau 15",
+          "mode": "GLOBAL",
+          "command": "aaa accounting commands 15 default start-stop group <GROUPE>",
+          "group": "Méthodes aaa (global)"
+        },
+        {
+          "action": "Utiliser la méthode AAA par défaut sur les VTY",
+          "mode": "LINE VTY",
+          "command": "login authentication default",
+          "group": "Méthodes aaa (global)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les serveurs TACACS et les listes AAA",
+          "mode": "EXEC #",
+          "command": "show running-config | section tacacs",
+          "group": ""
+        },
+        {
+          "action": "Afficher la configuration AAA",
+          "mode": "EXEC #",
+          "command": "show running-config | section aaa",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p11",
+      "chapter": 2,
+      "title": "VLAN et routage inter-VLAN",
+      "pages": [
+        11
+      ],
+      "infos": [
+        {
+          "text": "Access : un VLAN non tagué ; trunk 802.1Q : plusieurs VLAN.",
+          "warning": false
+        },
+        {
+          "text": "VLAN natif : généralement non tagué ; identique aux deux extrémités.",
+          "warning": false
+        },
+        {
+          "text": "Switch L3 : SVI ; routeur : une sous-interface par VLAN sur un trunk.",
+          "warning": false
+        },
+        {
+          "text": "Ex. Gi0/0.10 pour le VLAN 10 ; passerelle = IP de la SVI ou sous-interface.",
+          "warning": false
+        },
+        {
+          "text": "SVI : VLAN actif et port L2 associé opérationnel (cas usuel).",
+          "warning": false
+        },
+        {
+          "text": "Attention : allowed vlan sans add remplace la liste existante.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer un VLAN",
+          "mode": "GLOBAL",
+          "command": "vlan <VLAN>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Nommer le VLAN",
+          "mode": "VLAN",
+          "command": "name <NOM>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Sélectionner un port",
+          "mode": "GLOBAL",
+          "command": "interface <INTERFACE>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Configurer un port access",
+          "mode": "INTERFACE",
+          "command": "switchport mode access",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Affecter le VLAN au port",
+          "mode": "INTERFACE",
+          "command": "switchport access vlan <VLAN>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Configurer un port trunk",
+          "mode": "INTERFACE",
+          "command": "switchport mode trunk",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Définir les VLAN autorisés",
+          "mode": "INTERFACE",
+          "command": "switchport trunk allowed vlan <LISTE>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Ajouter des VLAN au trunk",
+          "mode": "INTERFACE",
+          "command": "switchport trunk allowed vlan add <LISTE>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Définir le VLAN natif",
+          "mode": "INTERFACE",
+          "command": "switchport trunk native vlan <VLAN>",
+          "group": "VLAN / ports access / trunks — switch"
+        },
+        {
+          "action": "Activer le routage IP",
+          "mode": "GLOBAL",
+          "command": "ip routing",
+          "group": "Inter-VLAN — switch L3 (SVI)"
+        },
+        {
+          "action": "Créer l’interface VLAN",
+          "mode": "GLOBAL",
+          "command": "interface Vlan<VLAN>",
+          "group": "Inter-VLAN — switch L3 (SVI)"
+        },
+        {
+          "action": "Définir l’IP de la passerelle",
+          "mode": "INTERFACE VLAN",
+          "command": "ip address <IP> <MASQUE>",
+          "group": "Inter-VLAN — switch L3 (SVI)"
+        },
+        {
+          "action": "Activer l’interface VLAN",
+          "mode": "INTERFACE VLAN",
+          "command": "no shutdown",
+          "group": "Inter-VLAN — switch L3 (SVI)"
+        },
+        {
+          "action": "Sélectionner l’interface physique",
+          "mode": "GLOBAL",
+          "command": "interface <INTERFACE>",
+          "group": "Inter-VLAN — routeur (Router-on-a-stick)"
+        },
+        {
+          "action": "Activer l’interface physique",
+          "mode": "INTERFACE",
+          "command": "no shutdown",
+          "group": "Inter-VLAN — routeur (Router-on-a-stick)"
+        },
+        {
+          "action": "Créer une sous-interface par VLAN",
+          "mode": "GLOBAL",
+          "command": "interface <INTERFACE>.<ID>",
+          "group": "Inter-VLAN — routeur (Router-on-a-stick)"
+        },
+        {
+          "action": "Associer le VLAN (802.1Q)",
+          "mode": "SOUS-INTERFACE",
+          "command": "encapsulation dot1Q <VLAN>",
+          "group": "Inter-VLAN — routeur (Router-on-a-stick)"
+        },
+        {
+          "action": "Définir le VLAN natif (si nécessaire)",
+          "mode": "SOUS-INTERFACE",
+          "command": "encapsulation dot1Q <VLAN> native",
+          "group": "Inter-VLAN — routeur (Router-on-a-stick)"
+        },
+        {
+          "action": "Définir l’IP de la passerelle",
+          "mode": "SOUS-INTERFACE",
+          "command": "ip address <IP> <MASQUE>",
+          "group": "Inter-VLAN — routeur (Router-on-a-stick)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les VLAN et leurs ports",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "show vlan brief",
+          "group": ""
+        },
+        {
+          "action": "Afficher les trunks et leurs VLAN",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "show interfaces trunk",
+          "group": ""
+        },
+        {
+          "action": "Vérifier le mode d’un port",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "show interfaces <INTERFACE> switchport",
+          "group": ""
+        },
+        {
+          "action": "Afficher les IP et l’état des interfaces",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "show ip interface brief",
+          "group": ""
+        },
+        {
+          "action": "Vérifier une sous-interface / SVI",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "show interfaces <INTERFACE>",
+          "group": ""
+        },
+        {
+          "action": "Afficher les réseaux connectés",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "show ip route connected",
+          "group": ""
+        },
+        {
+          "action": "Tester la communication inter-VLAN",
+          "mode": "MODE PRIVILÉGIÉ",
+          "command": "ping <IP_DESTINATION>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p12",
+      "chapter": 2,
+      "title": "VTP",
+      "pages": [
+        12
+      ],
+      "infos": [
+        {
+          "text": "Modes : server / client / transparent / off selon modèle.",
+          "warning": false
+        },
+        {
+          "text": "VTPv1/v2 : vérifier la révision avant raccordement.",
+          "warning": false
+        },
+        {
+          "text": "Un switch avec une révision VTPv1/v2 élevée peut écraser la base VLAN du domaine.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Définir le mode VTP",
+          "mode": "GLOBAL",
+          "command": "vtp mode <server|client|transparent|off>",
+          "group": ""
+        },
+        {
+          "action": "Nommer le domaine VTP",
+          "mode": "GLOBAL",
+          "command": "vtp domain <domaine>",
+          "group": ""
+        },
+        {
+          "action": "Choisir la version VTP",
+          "mode": "GLOBAL",
+          "command": "vtp version <1|2|3>",
+          "group": ""
+        },
+        {
+          "action": "Définir le mot de passe",
+          "mode": "GLOBAL",
+          "command": "vtp password <mot_de_passe>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher mode, domaine, version et révision",
+          "mode": "EXEC #",
+          "command": "show vtp status",
+          "group": ""
+        },
+        {
+          "action": "Contrôler les VLAN présents",
+          "mode": "EXEC #",
+          "command": "show vlan brief",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p13",
+      "chapter": 2,
+      "title": "EtherChannel — LACP / PAgP",
+      "pages": [
+        13
+      ],
+      "infos": [
+        {
+          "text": "LACP : active + active/passive ; jamais passive + passive.",
+          "warning": false
+        },
+        {
+          "text": "PAgP : desirable + desirable/auto ; jamais auto + auto.",
+          "warning": false
+        },
+        {
+          "text": "Statique : on + on ; pas de négociation.",
+          "warning": false
+        },
+        {
+          "text": "les paramètres des ports membres et du Port-channel doivent être compatibles (VLAN, trunk, vitesse/ duplex selon matériel). Ne mélange pas LACP, PAgP et on dans une même agrégation. Le mode on n'effectue pas de négociation.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner les ports",
+          "mode": "GLOBAL",
+          "command": "interface range <interfaces>",
+          "group": "Choisir une seule méthode"
+        },
+        {
+          "action": "Créer un EtherChannel avec LACP",
+          "mode": "INTERFACE",
+          "command": "channel-group <ID> mode <active|passive>",
+          "group": "Choisir une seule méthode"
+        },
+        {
+          "action": "Créer un EtherChannel avec PAgP",
+          "mode": "INTERFACE",
+          "command": "channel-group <ID> mode <desirable|auto>",
+          "group": "Choisir une seule méthode"
+        },
+        {
+          "action": "OU forcer le groupe sans négociation",
+          "mode": "INTERFACE",
+          "command": "channel-group <ID> mode on",
+          "group": "Choisir une seule méthode"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface Port-channel<ID>",
+          "group": "Choisir une seule méthode"
+        },
+        {
+          "action": "Configurer un port trunk",
+          "mode": "INTERFACE",
+          "command": "switchport mode trunk",
+          "group": "Choisir une seule méthode"
+        },
+        {
+          "action": "Définir les VLAN autorisés",
+          "mode": "INTERFACE",
+          "command": "switchport trunk allowed vlan <liste>",
+          "group": "Choisir une seule méthode"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les groupes et ports agrégés",
+          "mode": "EXEC #",
+          "command": "show etherchannel summary",
+          "group": ""
+        },
+        {
+          "action": "Afficher les voisins LACP",
+          "mode": "EXEC #",
+          "command": "show lacp neighbor",
+          "group": ""
+        },
+        {
+          "action": "Afficher les voisins PAgP",
+          "mode": "EXEC #",
+          "command": "show pagp neighbor",
+          "group": ""
+        },
+        {
+          "action": "Afficher les paramètres du Port-channel",
+          "mode": "EXEC #",
+          "command": "show interfaces Port-channel<ID>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p14",
+      "chapter": 2,
+      "title": "STP / RSTP",
+      "pages": [
+        14
+      ],
+      "infos": [
+        {
+          "text": "Root bridge : Bridge ID le plus faible.",
+          "warning": false
+        },
+        {
+          "text": "Priorité : pas de 4096 ; Rapid-PVST+ : une instance par VLAN.",
+          "warning": false
+        },
+        {
+          "text": "Choisir le root volontairement pour éviter des chemins L2 sous-optimaux.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer Rapid-PVST+",
+          "mode": "GLOBAL",
+          "command": "spanning-tree mode rapid-pvst",
+          "group": ""
+        },
+        {
+          "action": "Définir le root préféré d’un VLAN",
+          "mode": "GLOBAL",
+          "command": "spanning-tree vlan <VLAN> root primary",
+          "group": ""
+        },
+        {
+          "action": "Imposer une priorité au root",
+          "mode": "GLOBAL",
+          "command": "spanning-tree vlan <VLAN> priority <priorite>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher l’arbre d’un VLAN",
+          "mode": "EXEC #",
+          "command": "show spanning-tree vlan <VLAN>",
+          "group": ""
+        },
+        {
+          "action": "Afficher le root par VLAN",
+          "mode": "EXEC #",
+          "command": "show spanning-tree root",
+          "group": ""
+        },
+        {
+          "action": "Afficher le mode et le résumé STP",
+          "mode": "EXEC #",
+          "command": "show spanning-tree summary",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p15",
+      "chapter": 2,
+      "title": "STP — protection des ports",
+      "pages": [
+        15
+      ],
+      "infos": [
+        {
+          "text": "PortFast : forwarding immédiat sur port de bord.",
+          "warning": false
+        },
+        {
+          "text": "BPDU Guard : réception de BPDU → err-disable.",
+          "warning": false
+        },
+        {
+          "text": "PortFast / BPDU Guard sur ports de bord ; Root Guard sur liens où un root ne doit jamais apparaître. Vérifier la syntaxe edge selon version.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Activer PortFast sur ce port",
+          "mode": "INTERFACE",
+          "command": "spanning-tree portfast",
+          "group": ""
+        },
+        {
+          "action": "Activer BPDU Guard sur ce port",
+          "mode": "INTERFACE",
+          "command": "spanning-tree bpduguard enable",
+          "group": ""
+        },
+        {
+          "action": "Protéger un port contre un switch racine indésirable",
+          "mode": "INTERFACE",
+          "command": "spanning-tree guard root",
+          "group": ""
+        },
+        {
+          "action": "Activer PortFast par défaut sur ports access",
+          "mode": "GLOBAL",
+          "command": "spanning-tree portfast default",
+          "group": "Réglages globaux"
+        },
+        {
+          "action": "Activer BPDU Guard sur ports PortFast",
+          "mode": "GLOBAL",
+          "command": "spanning-tree portfast bpduguard default",
+          "group": "Réglages globaux"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher la configuration globale STP",
+          "mode": "EXEC #",
+          "command": "show spanning-tree summary",
+          "group": ""
+        },
+        {
+          "action": "Afficher l’état STP du port",
+          "mode": "EXEC #",
+          "command": "show spanning-tree interface <interface> detail",
+          "group": ""
+        },
+        {
+          "action": "Afficher les ports err-disabled",
+          "mode": "EXEC #",
+          "command": "show interfaces status err-disabled",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p16",
+      "chapter": 3,
+      "title": "Adressage IPv4 / IPv6",
+      "pages": [
+        16
+      ],
+      "infos": [
+        {
+          "text": "Link-local : fe80::/10 | multicast : ff00::/8 | défaut : ::/0.",
+          "warning": false
+        },
+        {
+          "text": "NDP/ICMPv6 remplace ARP ; ne pas bloquer ICMPv6 sans analyse.",
+          "warning": false
+        }
+      ],
+      "config": [
+        {
+          "action": "Attribuer l’adresse IPv4",
+          "mode": "INTERFACE",
+          "command": "ip address <IP> <masque>",
+          "group": "Ipv4 — interface l3"
+        },
+        {
+          "action": "Activer le routage IPv6 en global",
+          "mode": "GLOBAL",
+          "command": "ipv6 unicast-routing",
+          "group": "Ipv6 — configuration"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Ipv6 — configuration"
+        },
+        {
+          "action": "Attribuer une adresse IPv6",
+          "mode": "INTERFACE",
+          "command": "ipv6 address <prefixe_IPv6>/<longueur>",
+          "group": "Ipv6 — configuration"
+        },
+        {
+          "action": "Activer IPv6 (link-local uniquement)",
+          "mode": "INTERFACE",
+          "command": "ipv6 enable",
+          "group": "Ipv6 — configuration"
+        },
+        {
+          "action": "Activer l'interface",
+          "mode": "INTERFACE",
+          "command": "no shutdown",
+          "group": "Ipv6 — configuration"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les adresses IPv6 et les états",
+          "mode": "EXEC #",
+          "command": "show ipv6 interface brief",
+          "group": ""
+        },
+        {
+          "action": "Afficher la table des voisins NDP",
+          "mode": "EXEC #",
+          "command": "show ipv6 neighbors",
+          "group": ""
+        },
+        {
+          "action": "Tester une destination IPv6",
+          "mode": "EXEC #",
+          "command": "ping ipv6 <IPv6_destination>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p17",
+      "chapter": 3,
+      "title": "Routes statiques IPv4 et IPv6",
+      "pages": [
+        17
+      ],
+      "infos": [
+        {
+          "text": "Route par défaut IPv4 : 0.0.0.0/0.",
+          "warning": false
+        },
+        {
+          "text": "Route flottante : distance administrative supérieure à la route principale.",
+          "warning": false
+        },
+        {
+          "text": "Une route configurée n’est pas forcément installée ; vérifier next-hop et chemin retour.",
+          "warning": true
+        },
+        {
+          "text": "Les adresses link-local sont propres à un lien : une route via fe80:: doit indiquer une interface de sortie.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Ajouter une route vers un réseau",
+          "mode": "GLOBAL",
+          "command": "ip route <reseau> <masque> <next-hop>",
+          "group": "Ipv4 — configuration"
+        },
+        {
+          "action": "Créer la route IPv4 par défaut",
+          "mode": "GLOBAL",
+          "command": "ip route 0.0.0.0 0.0.0.0 <next-hop>",
+          "group": "Ipv4 — configuration"
+        },
+        {
+          "action": "Créer une route de secours",
+          "mode": "GLOBAL",
+          "command": "ip route <reseau> <masque> <next-hop> <AD>",
+          "group": "Ipv4 — configuration"
+        },
+        {
+          "action": "Supprimer une route statique",
+          "mode": "GLOBAL",
+          "command": "no ip route <reseau> <masque> <next-hop>",
+          "group": "Ipv4 — configuration"
+        },
+        {
+          "action": "Créer la route IPv6 par défaut",
+          "mode": "GLOBAL",
+          "command": "ipv6 route ::/0 <next-hop_IPv6>",
+          "group": "Ipv6 — configuration"
+        },
+        {
+          "action": "Créer une route IPv6 via link-local",
+          "mode": "GLOBAL",
+          "command": "ipv6 route <prefixe_IPv6>/<longueur> <interface> <next-hop_fe80>",
+          "group": "Ipv6 — configuration"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les routes statiques installées",
+          "mode": "EXEC #",
+          "command": "show ip route static",
+          "group": "IPv4"
+        },
+        {
+          "action": "Vérifier le meilleur chemin vers une destination",
+          "mode": "EXEC #",
+          "command": "show ip route <IP_destination>",
+          "group": "IPv4"
+        },
+        {
+          "action": "Afficher la configuration des routes statiques",
+          "mode": "EXEC #",
+          "command": "show running-config | include ^ip route",
+          "group": "IPv4"
+        },
+        {
+          "action": "Afficher les routes IPv6",
+          "mode": "EXEC #",
+          "command": "show ipv6 route",
+          "group": "IPv6"
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p18",
+      "chapter": 3,
+      "title": "OSPFv2",
+      "pages": [
+        18,
+        19
+      ],
+      "infos": [
+        {
+          "text": "OSPF : Link-State • AD 110 • protocole IP 89 • coût cumulé.",
+          "warning": false
+        },
+        {
+          "text": "Backbone : area 0 ; process ID local.",
+          "warning": false
+        },
+        {
+          "text": "Hello/Dead Ethernet : 10/40 s ; DR/BDR sur broadcast.",
+          "warning": false
+        },
+        {
+          "text": "2-WAY entre DROthers : normal.",
+          "warning": false
+        },
+        {
+          "text": "Sans route par défaut locale, default-information originate ne l’annonce pas. La variante always la propage même sans route de sortie et peut provoquer une perte de trafic. Dépannage d’adjacence : comparer area, timers, authentification, MTU et type de réseau.",
+          "warning": true
+        },
+        {
+          "text": "Redistribution statique ≠ annonce de la route par défaut. Référence de coût identique sur les routeurs.",
+          "warning": true
+        },
+        {
+          "text": "Contrôler les voisins avant/après un clear. Risque de reconvergence et de perte de trafic.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer le processus OSPF",
+          "mode": "GLOBAL",
+          "command": "router ospf <process-id>",
+          "group": ""
+        },
+        {
+          "action": "Définir le Router ID",
+          "mode": "ROUTER",
+          "command": "router-id <router-id>",
+          "group": ""
+        },
+        {
+          "action": "Activer OSPF via wildcard",
+          "mode": "ROUTER",
+          "command": "network <reseau> <wildcard> area <area>",
+          "group": ""
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Activer OSPF sur l’interface",
+          "mode": "INTERFACE",
+          "command": "ip ospf <process-id> area <area>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Définir le coût de l’interface",
+          "mode": "INTERFACE",
+          "command": "ip ospf cost <cout>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Définir le timer Hello (s)",
+          "mode": "INTERFACE",
+          "command": "ip ospf hello-interval <secondes>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Définir le timer Dead (s)",
+          "mode": "INTERFACE",
+          "command": "ip ospf dead-interval <secondes>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Définir le type de réseau",
+          "mode": "INTERFACE",
+          "command": "ip ospf network <point-to-point|broadcast>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Définir la priorité DR/BDR",
+          "mode": "INTERFACE",
+          "command": "ip ospf priority <0-255>",
+          "group": "Ou configurer directement sur interface"
+        },
+        {
+          "action": "Rendre une interface passive",
+          "mode": "ROUTER",
+          "command": "passive-interface <interface>",
+          "group": "Sous router ospf"
+        },
+        {
+          "action": "Résumer les routes d’une area sur ABR",
+          "mode": "ROUTER",
+          "command": "area <area> range <reseau> <masque>",
+          "group": "Sous router ospf"
+        },
+        {
+          "action": "Annoncer la route par défaut",
+          "mode": "ROUTER",
+          "command": "default-information originate",
+          "group": "Sous router ospf"
+        },
+        {
+          "action": "Forcer l’annonce de la route par défaut",
+          "mode": "ROUTER",
+          "command": "default-information originate always",
+          "group": "Sous router ospf"
+        },
+        {
+          "action": "Redistribuer les routes statiques",
+          "mode": "ROUTER",
+          "command": "redistribute static subnets",
+          "group": "Redistribution — processus ospf"
+        },
+        {
+          "action": "Définir le coût de référence (Mbit/s)",
+          "mode": "ROUTER",
+          "command": "auto-cost reference-bandwidth <Mbps>",
+          "group": "Coût de référence — processus ospf"
+        },
+        {
+          "action": "Réinitialiser le processus OSPF",
+          "mode": "EXEC #",
+          "command": "clear ip ospf <PROCESS_ID> process",
+          "group": "Réinitialisation (EXEC privilégié)"
+        },
+        {
+          "action": "Réinitialiser les compteurs OSPF",
+          "mode": "EXEC #",
+          "command": "clear ip ospf <PROCESS_ID> counters",
+          "group": "Réinitialisation (EXEC privilégié)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les voisins OSPF",
+          "mode": "EXEC #",
+          "command": "show ip ospf neighbor",
+          "group": ""
+        },
+        {
+          "action": "Afficher les paramètres OSPF du port",
+          "mode": "EXEC #",
+          "command": "show ip ospf interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Afficher les interfaces OSPF",
+          "mode": "EXEC #",
+          "command": "show ip ospf interface brief",
+          "group": ""
+        },
+        {
+          "action": "Afficher la base LSDB",
+          "mode": "EXEC #",
+          "command": "show ip ospf database",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes OSPF installées",
+          "mode": "EXEC #",
+          "command": "show ip route ospf",
+          "group": ""
+        },
+        {
+          "action": "Afficher les LSA externes",
+          "mode": "EXEC #",
+          "command": "show ip ospf database external",
+          "group": ""
+        },
+        {
+          "action": "Vérifier la route par défaut",
+          "mode": "EXEC #",
+          "command": "show ip route 0.0.0.0",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p20",
+      "chapter": 3,
+      "title": "OSPFv3",
+      "pages": [
+        20
+      ],
+      "infos": [
+        {
+          "text": "Router ID : 32 bits au format IPv4.",
+          "warning": false
+        },
+        {
+          "text": "Voisinage et next-hop : link-local ; backbone : area 0.",
+          "warning": false
+        },
+        {
+          "text": "IOS XE address-family et IOS classique : choisir une seule syntaxe.",
+          "warning": false
+        },
+        {
+          "text": "Choisir UNE famille de commandes selon le matériel et l'IOS XE. Avec router ospfv3, la route par défaut s'annonce dans l'address-family IPv6. Vérifier l'IPv6 présent sur le lien.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer le routage IPv6 (global)",
+          "mode": "GLOBAL",
+          "command": "ipv6 unicast-routing",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Créer le processus OSPFv3 (global)",
+          "mode": "GLOBAL",
+          "command": "router ospfv3 <process-id>",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Définir le Router ID",
+          "mode": "ROUTER",
+          "command": "router-id <router-id>",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Sélectionner la famille IPv6",
+          "mode": "ROUTER",
+          "command": "address-family ipv6 unicast",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Annoncer la route par défaut",
+          "mode": "ADDRESS-FAMILY",
+          "command": "default-information originate",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Activer OSPFv3 IPv6 sur l'interface",
+          "mode": "INTERFACE",
+          "command": "ospfv3 <process-id> ipv6 area <area>",
+          "group": "Configuration - ios xe / address-family"
+        },
+        {
+          "action": "Créer le processus OSPF pour IPv6",
+          "mode": "GLOBAL",
+          "command": "ipv6 router ospf <process-id>",
+          "group": "Variante classique ios (ne pas mélanger)"
+        },
+        {
+          "action": "Définir le Router ID (mode processus)",
+          "mode": "ROUTER",
+          "command": "router-id <router-id>",
+          "group": "Variante classique ios (ne pas mélanger)"
+        },
+        {
+          "action": "Activer OSPFv3 dans une interface IPv6",
+          "mode": "INTERFACE",
+          "command": "ipv6 ospf <process-id> area <area>",
+          "group": "Variante classique ios (ne pas mélanger)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les voisins OSPFv3 (IOS XE)",
+          "mode": "EXEC #",
+          "command": "show ospfv3 neighbor",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes apprises en IPv6",
+          "mode": "EXEC #",
+          "command": "show ipv6 route ospf",
+          "group": ""
+        },
+        {
+          "action": "Afficher les interfaces (syntaxe classique)",
+          "mode": "EXEC #",
+          "command": "show ipv6 ospf interface brief",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p21",
+      "chapter": 3,
+      "title": "EIGRP IPv4",
+      "pages": [
+        21,
+        22
+      ],
+      "infos": [
+        {
+          "text": "DUAL : successor / feasible successor.",
+          "warning": false
+        },
+        {
+          "text": "AD interne 90 ; externe 170 ; IP 88.",
+          "warning": false
+        },
+        {
+          "text": "Métrique : bande passante minimale et somme des délais ; AS/K-values identiques.",
+          "warning": false
+        },
+        {
+          "text": "Syntaxe EIGRP classique (pas named). redistribute static annonce toutes les routes statiques admissibles : filtrer si seule la route 0/0 est souhaitée.",
+          "warning": true
+        },
+        {
+          "text": "network 0.0.0.0 active EIGRP sur toutes les interfaces IPv4 ; n’annonce pas la route par défaut. redistribute static peut inclure 0/0 ; route-map pour filtrer.",
+          "warning": true
+        },
+        {
+          "text": "bandwidth ne modifie pas le débit physique ; bandwidth/delay en mode interface, default-metric en mode router eigrp.",
+          "warning": true
+        },
+        {
+          "text": "Contrôler les voisins avant/après un clear. Risque de reconvergence et de perte de trafic.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer le processus EIGRP",
+          "mode": "GLOBAL",
+          "command": "router eigrp <AS>",
+          "group": ""
+        },
+        {
+          "action": "Définir le Router ID",
+          "mode": "ROUTER",
+          "command": "eigrp router-id <router-id>",
+          "group": ""
+        },
+        {
+          "action": "Déclarer un réseau",
+          "mode": "ROUTER",
+          "command": "network <reseau> <wildcard>",
+          "group": ""
+        },
+        {
+          "action": "Rendre une interface passive",
+          "mode": "ROUTER",
+          "command": "passive-interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Désactiver l’ancien résumé automatique si nécessaire",
+          "mode": "ROUTER",
+          "command": "no auto-summary",
+          "group": ""
+        },
+        {
+          "action": "Redistribuer les routes statiques",
+          "mode": "ROUTER",
+          "command": "redistribute static",
+          "group": ""
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Sur une interface"
+        },
+        {
+          "action": "Résumer les préfixes annoncés (si supporté)",
+          "mode": "INTERFACE",
+          "command": "ip summary-address eigrp <AS> <reseau> <masque>",
+          "group": "Sur une interface"
+        },
+        {
+          "action": "Activer EIGRP sur toutes les interfaces IPv4",
+          "mode": "ROUTER",
+          "command": "network 0.0.0.0",
+          "group": "Redistribution et interfaces passives — processus eigrp"
+        },
+        {
+          "action": "Rendre toutes les interfaces passives",
+          "mode": "ROUTER",
+          "command": "passive-interface default",
+          "group": "Redistribution et interfaces passives — processus eigrp"
+        },
+        {
+          "action": "Autoriser les adjacences sur un port",
+          "mode": "ROUTER",
+          "command": "no passive-interface <INTERFACE>",
+          "group": "Redistribution et interfaces passives — processus eigrp"
+        },
+        {
+          "action": "Filtrer les routes statiques redistribuées",
+          "mode": "ROUTER",
+          "command": "redistribute static route-map <ROUTE_MAP>",
+          "group": "Redistribution et interfaces passives — processus eigrp"
+        },
+        {
+          "action": "Définir la métrique de redistribution",
+          "mode": "ROUTER",
+          "command": "default-metric <BW> <DELAY> <RELIABILITY> <LOAD> <MTU>",
+          "group": "Métrique — processus eigrp"
+        },
+        {
+          "action": "Définir la bande passante de référence",
+          "mode": "INTERFACE",
+          "command": "bandwidth <KBPS>",
+          "group": "Métrique — interface"
+        },
+        {
+          "action": "Définir le délai de référence EIGRP",
+          "mode": "INTERFACE",
+          "command": "delay <DIZAINES_DE_MICROSECONDES>",
+          "group": "Métrique — interface"
+        },
+        {
+          "action": "Réinitialiser les voisins EIGRP",
+          "mode": "EXEC #",
+          "command": "clear ip eigrp neighbors",
+          "group": "Réinitialisation (EXEC privilégié)"
+        },
+        {
+          "action": "Réinitialiser un voisin EIGRP",
+          "mode": "EXEC #",
+          "command": "clear ip eigrp neighbors <IP_VOISIN>",
+          "group": "Réinitialisation (EXEC privilégié)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les voisins",
+          "mode": "EXEC #",
+          "command": "show ip eigrp neighbors",
+          "group": ""
+        },
+        {
+          "action": "Afficher la topologie EIGRP",
+          "mode": "EXEC #",
+          "command": "show ip eigrp topology",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes EIGRP installées",
+          "mode": "EXEC #",
+          "command": "show ip route eigrp",
+          "group": ""
+        },
+        {
+          "action": "Afficher les paramètres de routage",
+          "mode": "EXEC #",
+          "command": "show ip protocols",
+          "group": ""
+        },
+        {
+          "action": "Afficher bandwidth et delay d’interface",
+          "mode": "EXEC #",
+          "command": "show interfaces <INTERFACE>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p23",
+      "chapter": 3,
+      "title": "EIGRP IPv6",
+      "pages": [
+        23
+      ],
+      "infos": [
+        {
+          "text": "EIGRP IPv6 : activation par interface ; router ID au format IPv4.",
+          "warning": false
+        },
+        {
+          "text": "Processus classique : no shutdown si nécessaire ; named mode différent.",
+          "warning": false
+        },
+        {
+          "text": "La configuration ici correspond au mode classique IPv6. Ne pas la mélanger avec la syntaxe EIGRP named.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer le routage IPv6 (global)",
+          "mode": "GLOBAL",
+          "command": "ipv6 unicast-routing",
+          "group": "Configuration - eigrp ipv6 classique"
+        },
+        {
+          "action": "Créer le processus EIGRP IPv6",
+          "mode": "GLOBAL",
+          "command": "ipv6 router eigrp <AS>",
+          "group": "Configuration - eigrp ipv6 classique"
+        },
+        {
+          "action": "Définir le Router ID",
+          "mode": "ROUTER",
+          "command": "eigrp router-id <router-id>",
+          "group": "Configuration - eigrp ipv6 classique"
+        },
+        {
+          "action": "Démarrer le processus si nécessaire (mode router)",
+          "mode": "ROUTER",
+          "command": "no shutdown",
+          "group": "Configuration - eigrp ipv6 classique"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Configuration - eigrp ipv6 classique"
+        },
+        {
+          "action": "Activer EIGRP IPv6 sur cette interface",
+          "mode": "INTERFACE",
+          "command": "ipv6 eigrp <AS>",
+          "group": "Configuration - eigrp ipv6 classique"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les voisins EIGRP IPv6",
+          "mode": "EXEC #",
+          "command": "show ipv6 eigrp neighbors",
+          "group": ""
+        },
+        {
+          "action": "Afficher la topologie EIGRP IPv6",
+          "mode": "EXEC #",
+          "command": "show ipv6 eigrp topology",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes apprises",
+          "mode": "EXEC #",
+          "command": "show ipv6 route eigrp",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p24",
+      "chapter": 3,
+      "title": "BGP IPv4",
+      "pages": [
+        24,
+        25
+      ],
+      "infos": [
+        {
+          "text": "TCP 179 • eBGP : AS différents, AD 20 • iBGP : même AS, AD 200.",
+          "warning": false
+        },
+        {
+          "text": "Annonce network : préfixe exact présent dans la RIB.",
+          "warning": false
+        },
+        {
+          "text": "Established : session active, pas nécessairement routes installées.",
+          "warning": false
+        },
+        {
+          "text": "Vérifier reachability, remote-as, politiques et préfixes reçus/annoncés.",
+          "warning": true
+        },
+        {
+          "text": "Soft in/out : réapplique les politiques si supporté. Hard reset : coupe la session ; éviter le reset global en production.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer le processus BGP",
+          "mode": "GLOBAL",
+          "command": "router bgp <AS_local>",
+          "group": ""
+        },
+        {
+          "action": "Définir le Router ID",
+          "mode": "ROUTER",
+          "command": "bgp router-id <router-id>",
+          "group": ""
+        },
+        {
+          "action": "Déclarer un voisin et son AS",
+          "mode": "ROUTER",
+          "command": "neighbor <IP_voisin> remote-as <AS_voisin>",
+          "group": ""
+        },
+        {
+          "action": "Utiliser une interface source pour le peering (iBGP loopback)",
+          "mode": "ROUTER",
+          "command": "neighbor <IP_voisin> update-source <interface>",
+          "group": ""
+        },
+        {
+          "action": "Sélectionner la famille IPv4 unicast",
+          "mode": "ROUTER",
+          "command": "address-family ipv4 unicast",
+          "group": ""
+        },
+        {
+          "action": "Activer le voisin pour IPv4 (si nécessaire)",
+          "mode": "ADDRESS-FAMILY",
+          "command": "neighbor <IP_voisin> activate",
+          "group": ""
+        },
+        {
+          "action": "Annoncer son propre next-hop aux voisins iBGP (si besoin)",
+          "mode": "ADDRESS-FAMILY",
+          "command": "neighbor <IP_voisin> next-hop-self",
+          "group": ""
+        },
+        {
+          "action": "Annoncer un préfixe présent dans la RIB",
+          "mode": "ADDRESS-FAMILY",
+          "command": "network <reseau> mask <masque>",
+          "group": ""
+        },
+        {
+          "action": "Quitter l’address-family",
+          "mode": "ROUTER / AF",
+          "command": "exit-address-family",
+          "group": ""
+        },
+        {
+          "action": "Réappliquer les politiques entrantes",
+          "mode": "EXEC #",
+          "command": "clear ip bgp <IP_VOISIN> soft in",
+          "group": "Réinitialisation (EXEC privilégié)"
+        },
+        {
+          "action": "Réappliquer les politiques sortantes",
+          "mode": "EXEC #",
+          "command": "clear ip bgp <IP_VOISIN> soft out",
+          "group": "Réinitialisation (EXEC privilégié)"
+        },
+        {
+          "action": "Réinitialiser une session BGP",
+          "mode": "EXEC #",
+          "command": "clear ip bgp <IP_VOISIN>",
+          "group": "Réinitialisation (EXEC privilégié)"
+        },
+        {
+          "action": "Réinitialiser toutes les sessions BGP",
+          "mode": "EXEC #",
+          "command": "clear ip bgp *",
+          "group": "Réinitialisation (EXEC privilégié)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher l’état des sessions BGP",
+          "mode": "EXEC #",
+          "command": "show ip bgp summary",
+          "group": ""
+        },
+        {
+          "action": "Afficher les chemins BGP",
+          "mode": "EXEC #",
+          "command": "show ip bgp",
+          "group": ""
+        },
+        {
+          "action": "Examiner un voisin précis",
+          "mode": "EXEC #",
+          "command": "show ip bgp neighbors <IP_voisin>",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes BGP installées",
+          "mode": "EXEC #",
+          "command": "show ip route bgp",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p26",
+      "chapter": 3,
+      "title": "MP-BGP IPv6",
+      "pages": [
+        26
+      ],
+      "infos": [
+        {
+          "text": "Processus BGP commun ; famille IPv6 activée séparément.",
+          "warning": false
+        },
+        {
+          "text": "Voisin IPv6 joignable ; annonce network : préfixe exact dans la RIB IPv6.",
+          "warning": false
+        },
+        {
+          "text": "IPv4 et IPv6 peuvent partager le même voisin BGP, mais leurs address-families sont indépendantes. Les commandes peuvent varier selon IOS/IOS XE.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer le routage IPv6 si routeur IPv6 (global)",
+          "mode": "GLOBAL",
+          "command": "ipv6 unicast-routing",
+          "group": ""
+        },
+        {
+          "action": "Créer le processus BGP",
+          "mode": "GLOBAL",
+          "command": "router bgp <AS_local>",
+          "group": ""
+        },
+        {
+          "action": "Déclarer un voisin IPv6",
+          "mode": "ROUTER",
+          "command": "neighbor <IPv6_voisin> remote-as <AS_voisin>",
+          "group": ""
+        },
+        {
+          "action": "Ouvrir la famille IPv6 unicast",
+          "mode": "ROUTER",
+          "command": "address-family ipv6 unicast",
+          "group": ""
+        },
+        {
+          "action": "Activer le voisin pour les préfixes IPv6",
+          "mode": "ADDRESS-FAMILY",
+          "command": "neighbor <IPv6_voisin> activate",
+          "group": ""
+        },
+        {
+          "action": "Annoncer un préfixe IPv6 présent dans la RIB",
+          "mode": "ADDRESS-FAMILY",
+          "command": "network <prefixe_IPv6>/<longueur>",
+          "group": ""
+        },
+        {
+          "action": "Quitter la famille IPv6",
+          "mode": "ROUTER / AF",
+          "command": "exit-address-family",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les sessions BGP IPv6",
+          "mode": "EXEC #",
+          "command": "show bgp ipv6 unicast summary",
+          "group": ""
+        },
+        {
+          "action": "Afficher les chemins IPv6 reçus / sélectionnés",
+          "mode": "EXEC #",
+          "command": "show bgp ipv6 unicast",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes IPv6 BGP installées",
+          "mode": "EXEC #",
+          "command": "show ipv6 route bgp",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p27",
+      "chapter": 3,
+      "title": "RIPv1 / RIPv2",
+      "pages": [
+        27
+      ],
+      "infos": [
+        {
+          "text": "RIP : UDP 520 ; AD 120 ; métrique en sauts (15 maximum).",
+          "warning": false
+        },
+        {
+          "text": "RIPv1 : classful, broadcast ; incompatible VLSM/CIDR.",
+          "warning": false
+        },
+        {
+          "text": "RIPv2 : classless, multicast 224.0.0.9 ; authentification possible.",
+          "warning": false
+        },
+        {
+          "text": "Mises à jour : 30 s usuelles ; 16 sauts = inaccessible. Protocole hérité.",
+          "warning": false
+        },
+        {
+          "text": "Les commandes version 1 et version 2 sont alternatives, pas cumulatives. RIPv1 ne transporte pas les masques.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Démarrer le processus RIP",
+          "mode": "GLOBAL",
+          "command": "router rip",
+          "group": ""
+        },
+        {
+          "action": "Choisir RIPv2 (préféré à RIPv1)",
+          "mode": "ROUTER",
+          "command": "version 2",
+          "group": ""
+        },
+        {
+          "action": "OU utiliser RIPv1 uniquement en réseau ancien",
+          "mode": "ROUTER",
+          "command": "version 1",
+          "group": ""
+        },
+        {
+          "action": "Déclarer un réseau majeur (syntaxe classful IOS)",
+          "mode": "ROUTER",
+          "command": "network <reseau_majeur>",
+          "group": ""
+        },
+        {
+          "action": "Désactiver le résumé automatique (RIPv2)",
+          "mode": "ROUTER",
+          "command": "no auto-summary",
+          "group": ""
+        },
+        {
+          "action": "Rendre une interface passive",
+          "mode": "ROUTER",
+          "command": "passive-interface <interface>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les paramètres de routage",
+          "mode": "EXEC #",
+          "command": "show ip protocols",
+          "group": ""
+        },
+        {
+          "action": "Afficher les routes RIP installées",
+          "mode": "EXEC #",
+          "command": "show ip route rip",
+          "group": ""
+        },
+        {
+          "action": "Lire la base RIP",
+          "mode": "EXEC #",
+          "command": "show ip rip database",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p28",
+      "chapter": 3,
+      "title": "RIPng",
+      "pages": [
+        28
+      ],
+      "infos": [
+        {
+          "text": "UDP 521 • activation par interface IPv6.",
+          "warning": false
+        },
+        {
+          "text": "15 sauts maximum ; 16 = inaccessible. Protocole hérité.",
+          "warning": false
+        },
+        {
+          "text": "RIPng dépend du support logiciel ; vérifie les commandes sur ta version d'IOS XE avant de l'utiliser.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer le routage IPv6",
+          "mode": "GLOBAL",
+          "command": "ipv6 unicast-routing",
+          "group": "Configuration - ios classique"
+        },
+        {
+          "action": "Créer le processus RIPng (si nécessaire)",
+          "mode": "GLOBAL",
+          "command": "ipv6 router rip <nom>",
+          "group": "Configuration - ios classique"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": "Configuration - ios classique"
+        },
+        {
+          "action": "Activer RIPng sur l'interface",
+          "mode": "INTERFACE",
+          "command": "ipv6 rip <nom> enable",
+          "group": "Configuration - ios classique"
+        },
+        {
+          "action": "Annoncer la route IPv6 par défaut sur ce lien",
+          "mode": "INTERFACE",
+          "command": "ipv6 rip <nom> default-information originate",
+          "group": "Configuration - ios classique"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les routes RIPng apprises",
+          "mode": "EXEC #",
+          "command": "show ipv6 route rip",
+          "group": ""
+        },
+        {
+          "action": "Contrôler les processus RIPng",
+          "mode": "EXEC #",
+          "command": "show ipv6 rip",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p29",
+      "chapter": 4,
+      "title": "HSRP",
+      "pages": [
+        29
+      ],
+      "infos": [
+        {
+          "text": "Active / Standby ; priorité 100 ; Hello/Hold 3/10 s usuels.",
+          "warning": false
+        },
+        {
+          "text": "Préemption désactivée par défaut ; tracking réduit la priorité.",
+          "warning": false
+        },
+        {
+          "text": "Versions, groupe et VIP doivent être cohérents sur les deux équipements.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface_L3>",
+          "group": ""
+        },
+        {
+          "action": "Activer HSRP version 2",
+          "mode": "INTERFACE",
+          "command": "standby version 2",
+          "group": ""
+        },
+        {
+          "action": "Définir l’IP virtuelle",
+          "mode": "INTERFACE",
+          "command": "standby <groupe> ip <VIP>",
+          "group": ""
+        },
+        {
+          "action": "Fixer la priorité",
+          "mode": "INTERFACE",
+          "command": "standby <groupe> priority <priorite>",
+          "group": ""
+        },
+        {
+          "action": "Autoriser la reprise du rôle Active",
+          "mode": "INTERFACE",
+          "command": "standby <groupe> preempt",
+          "group": ""
+        },
+        {
+          "action": "Créer un objet de suivi (mode global)",
+          "mode": "GLOBAL",
+          "command": "track <ID> interface <interface> line-protocol",
+          "group": "Suivi d’interface"
+        },
+        {
+          "action": "Diminuer la priorité si le suivi tombe (mode interface)",
+          "mode": "INTERFACE",
+          "command": "standby <groupe> track <ID> decrement <valeur>",
+          "group": "Suivi d’interface"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher Active / Standby et VIP",
+          "mode": "EXEC #",
+          "command": "show standby brief",
+          "group": ""
+        },
+        {
+          "action": "Afficher détails et temporisations",
+          "mode": "EXEC #",
+          "command": "show standby",
+          "group": ""
+        },
+        {
+          "action": "Afficher l’état des objets de suivi",
+          "mode": "EXEC #",
+          "command": "show track",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p30",
+      "chapter": 4,
+      "title": "VRRP",
+      "pages": [
+        30
+      ],
+      "infos": [
+        {
+          "text": "Master / Backup ; priorité 100 (propriétaire VIP : 255).",
+          "warning": false
+        },
+        {
+          "text": "Préemption généralement active en VRRPv2.",
+          "warning": false
+        },
+        {
+          "text": "Syntaxe présentée pour VRRPv2 classique ; VRRPv3 sur IOS XE est différent.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface_L3>",
+          "group": ""
+        },
+        {
+          "action": "Définir l’IP virtuelle VRRPv2",
+          "mode": "INTERFACE",
+          "command": "vrrp <groupe> ip <VIP>",
+          "group": ""
+        },
+        {
+          "action": "Définir la priorité VRRP",
+          "mode": "INTERFACE",
+          "command": "vrrp <groupe> priority <priorite>",
+          "group": ""
+        },
+        {
+          "action": "Activer la préemption si nécessaire",
+          "mode": "INTERFACE",
+          "command": "vrrp <groupe> preempt",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher rôle, VIP et priorités",
+          "mode": "EXEC #",
+          "command": "show vrrp",
+          "group": ""
+        },
+        {
+          "action": "Afficher les groupes (si supporté)",
+          "mode": "EXEC #",
+          "command": "show vrrp brief",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p31",
+      "chapter": 5,
+      "title": "DHCP — serveur et relais",
+      "pages": [
+        31
+      ],
+      "infos": [
+        {
+          "text": "Serveur : distribue les baux ; relais : transmet vers un serveur distant.",
+          "warning": false
+        }
+      ],
+      "config": [
+        {
+          "action": "Exclure des adresses DHCP",
+          "mode": "GLOBAL",
+          "command": "ip dhcp excluded-address <IP_debut> [IP_fin]",
+          "group": "Serveur dhcp (mode global)"
+        },
+        {
+          "action": "Créer un pool DHCP",
+          "mode": "GLOBAL",
+          "command": "ip dhcp pool <nom>",
+          "group": "Serveur dhcp (mode global)"
+        },
+        {
+          "action": "Déclarer le réseau (mode pool)",
+          "mode": "POOL DHCP",
+          "command": "network <reseau> <masque>",
+          "group": "Serveur dhcp (mode global)"
+        },
+        {
+          "action": "Définir la passerelle donnée aux clients",
+          "mode": "POOL DHCP",
+          "command": "default-router <IP_passerelle>",
+          "group": "Serveur dhcp (mode global)"
+        },
+        {
+          "action": "Définir le(s) DNS donné(s) aux clients",
+          "mode": "POOL DHCP",
+          "command": "dns-server <IP_DNS> [autre_DNS]",
+          "group": "Serveur dhcp (mode global)"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface_L3>",
+          "group": "Relay (passerelle clients)"
+        },
+        {
+          "action": "Configurer le relais DHCP",
+          "mode": "INTERFACE",
+          "command": "ip helper-address <IP_serveur_DHCP>",
+          "group": "Relay (passerelle clients)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les baux DHCP",
+          "mode": "EXEC #",
+          "command": "show ip dhcp binding",
+          "group": ""
+        },
+        {
+          "action": "Afficher les pools DHCP",
+          "mode": "EXEC #",
+          "command": "show ip dhcp pool",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p32",
+      "chapter": 5,
+      "title": "NAT / PAT",
+      "pages": [
+        32
+      ],
+      "infos": [
+        {
+          "text": "PAT : plusieurs IP privées partagent une IP publique via les ports (overload).",
+          "warning": false
+        },
+        {
+          "text": "Inside/outside : interfaces L3.",
+          "warning": false
+        },
+        {
+          "text": "Vérifier routage, ACL de sélection et sens inside/outside.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface_LAN>",
+          "group": "Interfaces"
+        },
+        {
+          "action": "La déclarer côté interne",
+          "mode": "INTERFACE",
+          "command": "ip nat inside",
+          "group": "Interfaces"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface_WAN>",
+          "group": "Interfaces"
+        },
+        {
+          "action": "La déclarer côté externe",
+          "mode": "INTERFACE",
+          "command": "ip nat outside",
+          "group": "Interfaces"
+        },
+        {
+          "action": "Sélectionner les réseaux privés (ACL numérotée)",
+          "mode": "GLOBAL",
+          "command": "access-list <numero_ACL> permit <reseau> <wildcard>",
+          "group": "Traduction"
+        },
+        {
+          "action": "Faire du PAT via IP WAN",
+          "mode": "GLOBAL",
+          "command": "ip nat inside source list <numero_ACL> interface <interface_WAN> overload",
+          "group": "Traduction"
+        },
+        {
+          "action": "Faire un NAT statique 1:1",
+          "mode": "GLOBAL",
+          "command": "ip nat inside source static <IP_privee> <IP_publique>",
+          "group": "Traduction"
+        },
+        {
+          "action": "Créer un pool d’IP publiques",
+          "mode": "GLOBAL",
+          "command": "ip nat pool <POOL> <IP_debut> <IP_fin> netmask <masque>",
+          "group": "Traduction"
+        },
+        {
+          "action": "Traduire via un pool",
+          "mode": "GLOBAL",
+          "command": "ip nat inside source list <numero_ACL> pool <POOL>",
+          "group": "Traduction"
+        },
+        {
+          "action": "Partager aussi le pool en PAT",
+          "mode": "GLOBAL",
+          "command": "ip nat inside source list <numero_ACL> pool <POOL> overload",
+          "group": "Traduction"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les traductions actives",
+          "mode": "EXEC #",
+          "command": "show ip nat translations",
+          "group": ""
+        },
+        {
+          "action": "Afficher les statistiques NAT",
+          "mode": "EXEC #",
+          "command": "show ip nat statistics",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p33",
+      "chapter": 6,
+      "title": "ACL IPv4",
+      "pages": [
+        33
+      ],
+      "infos": [
+        {
+          "text": "Standard : source IPv4 ; 1–99 / 1300–1999.",
+          "warning": true
+        },
+        {
+          "text": "Étendue : source, destination, protocole, ports ; 100–199 / 2000–2699.",
+          "warning": true
+        },
+        {
+          "text": "Première règle correspondante ; refus implicite final.",
+          "warning": true
+        },
+        {
+          "text": "in/out : sens vu du routeur ; host : une IP ; any : toutes les IP. eq après destination : port destination.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Filtrer un réseau source",
+          "mode": "GLOBAL",
+          "command": "access-list <NUM_STD> <permit|deny> <SRC> <WC_SRC>",
+          "group": "Acl standard numérotée — global"
+        },
+        {
+          "action": "Filtrer une IP source",
+          "mode": "GLOBAL",
+          "command": "access-list <NUM_STD> <permit|deny> host <IP>",
+          "group": "Acl standard numérotée — global"
+        },
+        {
+          "action": "Filtrer toutes les sources",
+          "mode": "GLOBAL",
+          "command": "access-list <NUM_STD> <permit|deny> any",
+          "group": "Acl standard numérotée — global"
+        },
+        {
+          "action": "Filtrer le trafic IP",
+          "mode": "GLOBAL",
+          "command": "access-list <NUM_EXT> <permit|deny> ip <SRC> <WC_SRC> <DST> <WC_DST>",
+          "group": "Acl étendue numérotée — global"
+        },
+        {
+          "action": "Filtrer un port de destination",
+          "mode": "GLOBAL",
+          "command": "access-list <NUM_EXT> <permit|deny> <tcp|udp> <SRC> <WC_SRC> <DST> <WC_DST> eq <PORT>",
+          "group": "Acl étendue numérotée — global"
+        },
+        {
+          "action": "Créer une ACL standard",
+          "mode": "GLOBAL",
+          "command": "ip access-list standard <NOM>",
+          "group": "Acl nommée — global puis mode acl"
+        },
+        {
+          "action": "Ajouter une règle standard",
+          "mode": "ACL",
+          "command": "<permit|deny> <SRC> <WC_SRC>",
+          "group": "Acl nommée — global puis mode acl"
+        },
+        {
+          "action": "Créer une ACL étendue",
+          "mode": "GLOBAL",
+          "command": "ip access-list extended <NOM>",
+          "group": "Acl nommée — global puis mode acl"
+        },
+        {
+          "action": "Ajouter une règle IP",
+          "mode": "ACL",
+          "command": "<permit|deny> ip <SRC> <WC_SRC> <DST> <WC_DST>",
+          "group": "Acl nommée — global puis mode acl"
+        },
+        {
+          "action": "Filtrer un port TCP/UDP",
+          "mode": "ACL",
+          "command": "<permit|deny> <tcp|udp> <SRC> <WC_SRC> <DST> <WC_DST> eq <PORT>",
+          "group": "Acl nommée — global puis mode acl"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <INTERFACE>",
+          "group": "Application — interface l3"
+        },
+        {
+          "action": "Appliquer une ACL",
+          "mode": "INTERFACE",
+          "command": "ip access-group <NUM_OU_NOM> <in|out>",
+          "group": "Application — interface l3"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher règles et compteurs",
+          "mode": "EXEC #",
+          "command": "show ip access-lists",
+          "group": ""
+        },
+        {
+          "action": "Afficher l’ACL appliquée",
+          "mode": "EXEC #",
+          "command": "show ip interface <INTERFACE>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p34",
+      "chapter": 6,
+      "title": "Port-Security",
+      "pages": [
+        34
+      ],
+      "infos": [
+        {
+          "text": "Sticky : apprentissage MAC dans la running-config.",
+          "warning": true
+        },
+        {
+          "text": "protect : ignore | restrict : ignore + compte/log | shutdown : err-disable.",
+          "warning": true
+        },
+        {
+          "text": "Sauvegarder la running-config si les MAC sticky doivent survivre au redémarrage.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Configurer un port access",
+          "mode": "INTERFACE",
+          "command": "switchport mode access",
+          "group": ""
+        },
+        {
+          "action": "Activer Port-Security",
+          "mode": "INTERFACE",
+          "command": "switchport port-security",
+          "group": ""
+        },
+        {
+          "action": "Limiter le nombre de MAC",
+          "mode": "INTERFACE",
+          "command": "switchport port-security maximum <nombre>",
+          "group": ""
+        },
+        {
+          "action": "Apprendre les MAC automatiquement",
+          "mode": "INTERFACE",
+          "command": "switchport port-security mac-address sticky",
+          "group": ""
+        },
+        {
+          "action": "Autoriser manuellement une MAC",
+          "mode": "INTERFACE",
+          "command": "switchport port-security mac-address <MAC>",
+          "group": ""
+        },
+        {
+          "action": "Choisir la réaction aux violations",
+          "mode": "INTERFACE",
+          "command": "switchport port-security violation <protect|restrict|shutdown>",
+          "group": ""
+        },
+        {
+          "action": "Définir le vieillissement",
+          "mode": "INTERFACE",
+          "command": "switchport port-security aging time <minutes>",
+          "group": ""
+        },
+        {
+          "action": "Choisir le type de vieillissement",
+          "mode": "INTERFACE",
+          "command": "switchport port-security aging type <absolute|inactivity>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher l’état détaillé du port",
+          "mode": "EXEC #",
+          "command": "show port-security interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Afficher les MAC sécurisées",
+          "mode": "EXEC #",
+          "command": "show port-security address",
+          "group": ""
+        },
+        {
+          "action": "Contrôler les ports désactivés",
+          "mode": "EXEC #",
+          "command": "show interfaces status err-disabled",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p35",
+      "chapter": 6,
+      "title": "DHCP Snooping",
+      "pages": [
+        35
+      ],
+      "infos": [
+        {
+          "text": "DHCP Snooping : bloque les réponses des serveurs non autorisés.",
+          "warning": true
+        },
+        {
+          "text": "ip dhcp snooping trust s'applique au bon port d'uplink en mode interface. Relay, serveur et Snooping sont des fonctionnalités distinctes.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Activer DHCP Snooping",
+          "mode": "GLOBAL",
+          "command": "ip dhcp snooping",
+          "group": "Dhcp snooping (switch compatible)"
+        },
+        {
+          "action": "Activer Snooping sur les VLAN",
+          "mode": "GLOBAL",
+          "command": "ip dhcp snooping vlan <liste_VLAN>",
+          "group": "Dhcp snooping (switch compatible)"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <interface_uplink>",
+          "group": "Dhcp snooping (switch compatible)"
+        },
+        {
+          "action": "Déclarer un port de confiance",
+          "mode": "INTERFACE",
+          "command": "ip dhcp snooping trust",
+          "group": "Dhcp snooping (switch compatible)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher l'état du Snooping",
+          "mode": "EXEC #",
+          "command": "show ip dhcp snooping",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p36",
+      "chapter": 7,
+      "title": "GRE",
+      "pages": [
+        36
+      ],
+      "infos": [
+        {
+          "text": "GRE : protocole IP 47 ; encapsulation sans chiffrement.",
+          "warning": false
+        },
+        {
+          "text": "IP WAN distante joignable hors tunnel ; MTU/MSS à surveiller.",
+          "warning": false
+        },
+        {
+          "text": "GRE seul n’apporte aucune confidentialité. Pour chiffrer, utiliser un design GRE sur IPsec ou IPsec VTI conforme aux capacités et à la politique de sécurité.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer l’interface tunnel",
+          "mode": "GLOBAL",
+          "command": "interface Tunnel<NUM>",
+          "group": "Configuration gre point à point (global / interface)"
+        },
+        {
+          "action": "Donner une adresse de transit au tunnel",
+          "mode": "INTERFACE",
+          "command": "ip address <IP_TUNNEL> <MASQUE>",
+          "group": "Configuration gre point à point (global / interface)"
+        },
+        {
+          "action": "Définir la source du tunnel",
+          "mode": "INTERFACE",
+          "command": "tunnel source <INTERFACE_OU_IP_WAN>",
+          "group": "Configuration gre point à point (global / interface)"
+        },
+        {
+          "action": "Définir l’IP WAN distante",
+          "mode": "INTERFACE",
+          "command": "tunnel destination <IP_WAN_DISTANTE>",
+          "group": "Configuration gre point à point (global / interface)"
+        },
+        {
+          "action": "Définir le mode GRE IPv4",
+          "mode": "INTERFACE",
+          "command": "tunnel mode gre ip",
+          "group": "Configuration gre point à point (global / interface)"
+        },
+        {
+          "action": "Ajuster si nécessaire la MTU logique",
+          "mode": "INTERFACE",
+          "command": "ip mtu <OCTETS>",
+          "group": "Configuration gre point à point (global / interface)"
+        },
+        {
+          "action": "Faire passer le préfixe distant dans le tunnel",
+          "mode": "GLOBAL",
+          "command": "ip route <RESEAU_DISTANT> <MASQUE> Tunnel<NUM>",
+          "group": "Routage vers le site distant"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher l’interface de tunnel",
+          "mode": "EXEC #",
+          "command": "show interfaces Tunnel<NUM>",
+          "group": ""
+        },
+        {
+          "action": "Afficher les IP et états des interfaces",
+          "mode": "EXEC #",
+          "command": "show ip interface brief",
+          "group": ""
+        },
+        {
+          "action": "Vérifier les routes",
+          "mode": "EXEC #",
+          "command": "show ip route",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p37",
+      "chapter": 7,
+      "title": "IKEv2 et IPsec",
+      "pages": [
+        37
+      ],
+      "infos": [
+        {
+          "text": "IKEv2 : UDP 500/4500 ; négociation et authentification des SA.",
+          "warning": false
+        },
+        {
+          "text": "ESP : IP 50 ; protection du trafic. PSK ou certificats.",
+          "warning": false
+        },
+        {
+          "text": "Profil IPsec associé au profil IKEv2 puis au tunnel ou à une crypto map.",
+          "warning": false
+        },
+        {
+          "text": "Trame partielle : propositions et profils compatibles à compléter.",
+          "warning": false
+        },
+        {
+          "text": "Les algorithmes ne peuvent pas être remplacés arbitrairement : les valeurs valides de transform-set et de proposal dépendent du logiciel. Vérifier également NAT-T et le routage.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer un trousseau IKEv2",
+          "mode": "GLOBAL",
+          "command": "crypto ikev2 keyring <KEYRING>",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Déclarer un pair dans ce trousseau",
+          "mode": "KEYRING",
+          "command": "peer <NOM_PAIR>",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Identifier le pair par son IP",
+          "mode": "PAIR IKEv2",
+          "command": "address <IP_PAIR>",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Renseigner la clé partagée (mode pair)",
+          "mode": "PAIR IKEv2",
+          "command": "pre-shared-key <CLE_PARTAGEE>",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Créer un profil IKEv2",
+          "mode": "GLOBAL",
+          "command": "crypto ikev2 profile <PROFIL_IKE>",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Faire correspondre l’identité du pair",
+          "mode": "PROFIL IKEv2",
+          "command": "match identity remote address <IP_PAIR> 255.255.255.255",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Authentifier localement par PSK",
+          "mode": "PROFIL IKEv2",
+          "command": "authentication local pre-share",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Authentifier le pair par PSK",
+          "mode": "PROFIL IKEv2",
+          "command": "authentication remote pre-share",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Associer le trousseau au profil",
+          "mode": "PROFIL IKEv2",
+          "command": "keyring local <KEYRING>",
+          "group": "Ikev2 — authentification (global)"
+        },
+        {
+          "action": "Créer un transform-set IPsec",
+          "mode": "GLOBAL",
+          "command": "crypto ipsec transform-set <TRANSFORM> <ESP_CHIFFREMENT> <ESP_INTEGRITE>",
+          "group": "Ipsec — association de profils"
+        },
+        {
+          "action": "Créer un profil IPsec",
+          "mode": "GLOBAL",
+          "command": "crypto ipsec profile <PROFIL_IPSEC>",
+          "group": "Ipsec — association de profils"
+        },
+        {
+          "action": "Associer le transform-set dans le profil",
+          "mode": "PROFIL IPSEC",
+          "command": "set transform-set <TRANSFORM>",
+          "group": "Ipsec — association de profils"
+        },
+        {
+          "action": "Associer le profil IKEv2",
+          "mode": "PROFIL IPSEC",
+          "command": "set ikev2-profile <PROFIL_IKE>",
+          "group": "Ipsec — association de profils"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les négociations IKEv2",
+          "mode": "EXEC #",
+          "command": "show crypto ikev2 sa",
+          "group": ""
+        },
+        {
+          "action": "Afficher les SA et compteurs ESP",
+          "mode": "EXEC #",
+          "command": "show crypto ipsec sa",
+          "group": ""
+        },
+        {
+          "action": "Afficher les profils disponibles",
+          "mode": "EXEC #",
+          "command": "show crypto ipsec profile",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p38",
+      "chapter": 7,
+      "title": "IPsec VTI / GRE protégé",
+      "pages": [
+        38
+      ],
+      "infos": [
+        {
+          "text": "VTI : IPsec route-based, souvent sans GRE.",
+          "warning": false
+        },
+        {
+          "text": "GRE protégé : encapsulation GRE + IPsec.",
+          "warning": false
+        },
+        {
+          "text": "Prérequis : profils IKEv2/IPsec déjà configurés.",
+          "warning": false
+        },
+        {
+          "text": "Modes VTI et GRE ne sont pas interchangeables. Attention aux boucles de routage, MTU/MSS et aux interruptions de SA sur les réseaux en production.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer l’interface tunnel",
+          "mode": "GLOBAL",
+          "command": "interface Tunnel<NUM>",
+          "group": "Vti ipsec (mode interface)"
+        },
+        {
+          "action": "Configurer une IP dans le tunnel",
+          "mode": "INTERFACE",
+          "command": "ip address <IP_TUNNEL> <MASQUE>",
+          "group": "Vti ipsec (mode interface)"
+        },
+        {
+          "action": "Définir la source du tunnel",
+          "mode": "INTERFACE",
+          "command": "tunnel source <INTERFACE_WAN>",
+          "group": "Vti ipsec (mode interface)"
+        },
+        {
+          "action": "Définir l’IP WAN distante",
+          "mode": "INTERFACE",
+          "command": "tunnel destination <IP_WAN_PAIR>",
+          "group": "Vti ipsec (mode interface)"
+        },
+        {
+          "action": "Sélectionner un VTI IPsec IPv4",
+          "mode": "INTERFACE",
+          "command": "tunnel mode ipsec ipv4",
+          "group": "Vti ipsec (mode interface)"
+        },
+        {
+          "action": "Appliquer le profil IPsec",
+          "mode": "INTERFACE",
+          "command": "tunnel protection ipsec profile <PROFIL_IPSEC>",
+          "group": "Vti ipsec (mode interface)"
+        },
+        {
+          "action": "Sélectionner GRE sur une interface Tunnel dédiée",
+          "mode": "INTERFACE",
+          "command": "tunnel mode gre ip",
+          "group": "Variante gre protégé (ne pas confondre avec vti)"
+        },
+        {
+          "action": "Appliquer le profil IPsec",
+          "mode": "INTERFACE",
+          "command": "tunnel protection ipsec profile <PROFIL_IPSEC>",
+          "group": "Variante gre protégé (ne pas confondre avec vti)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher l’état de l’interface tunnel",
+          "mode": "EXEC #",
+          "command": "show interfaces Tunnel<NUM>",
+          "group": ""
+        },
+        {
+          "action": "Contrôler la SA IKEv2",
+          "mode": "EXEC #",
+          "command": "show crypto ikev2 sa",
+          "group": ""
+        },
+        {
+          "action": "Contrôler les paquets protégés",
+          "mode": "EXEC #",
+          "command": "show crypto ipsec sa",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p39",
+      "chapter": 8,
+      "title": "QoS",
+      "pages": [
+        39
+      ],
+      "infos": [
+        {
+          "text": "Class-map : trafic | Policy-map : traitement | Service-policy : interface.",
+          "warning": false
+        },
+        {
+          "text": "DSCP EF = 46 ; voix RTP fréquemment.",
+          "warning": false
+        },
+        {
+          "text": "File prioritaire : débit à dimensionner ; support selon plateforme.",
+          "warning": false
+        },
+        {
+          "text": "priority percent, trust dscp et service-policy ne sont pas tous supportés sur toutes les plateformes. Ne pas appliquer sans connaître le débit du lien.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer une classe de trafic par correspondance",
+          "mode": "GLOBAL",
+          "command": "class-map match-any <CLASSE_VOIX>",
+          "group": "Classification (global)"
+        },
+        {
+          "action": "Reconnaître le marquage EF de la voix",
+          "mode": "CLASS-MAP",
+          "command": "match dscp ef",
+          "group": "Classification (global)"
+        },
+        {
+          "action": "Créer une politique de qualité de service",
+          "mode": "GLOBAL",
+          "command": "policy-map <POLITIQUE>",
+          "group": "Politique (global / policy-map)"
+        },
+        {
+          "action": "Sélectionner la classe voix dans cette politique",
+          "mode": "POLICY-MAP",
+          "command": "class <CLASSE_VOIX>",
+          "group": "Politique (global / policy-map)"
+        },
+        {
+          "action": "Définir la file prioritaire (%)",
+          "mode": "CLASSE QoS",
+          "command": "priority percent <POURCENT>",
+          "group": "Politique (global / policy-map)"
+        },
+        {
+          "action": "Définir la classe des autres flux",
+          "mode": "POLICY-MAP",
+          "command": "class class-default",
+          "group": "Politique (global / policy-map)"
+        },
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <INTERFACE>",
+          "group": "Application sur interface"
+        },
+        {
+          "action": "Appliquer la politique en sortie",
+          "mode": "INTERFACE",
+          "command": "service-policy output <POLITIQUE>",
+          "group": "Application sur interface"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les classes de trafic",
+          "mode": "EXEC #",
+          "command": "show class-map",
+          "group": ""
+        },
+        {
+          "action": "Afficher les politiques",
+          "mode": "EXEC #",
+          "command": "show policy-map",
+          "group": ""
+        },
+        {
+          "action": "Afficher les compteurs et les files effectives",
+          "mode": "EXEC #",
+          "command": "show policy-map interface <INTERFACE>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p40",
+      "chapter": 8,
+      "title": "VoIP — VLAN voix",
+      "pages": [
+        40
+      ],
+      "infos": [
+        {
+          "text": "Port access : VLAN data + VLAN voix.",
+          "warning": false
+        },
+        {
+          "text": "CDP/LLDP-MED : découverte ; PoE et DHCP selon modèle.",
+          "warning": false
+        },
+        {
+          "text": "Ne pas activer automatiquement la confiance QoS sans politique d’accès : un équipement non fiable pourrait se surmarquer.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Sélectionner une interface",
+          "mode": "GLOBAL",
+          "command": "interface <INTERFACE>",
+          "group": "Commutateur catalyst (mode interface)"
+        },
+        {
+          "action": "Configurer un port access",
+          "mode": "INTERFACE",
+          "command": "switchport mode access",
+          "group": "Commutateur catalyst (mode interface)"
+        },
+        {
+          "action": "Affecter un VLAN au port",
+          "mode": "INTERFACE",
+          "command": "switchport access vlan <VLAN_DATA>",
+          "group": "Commutateur catalyst (mode interface)"
+        },
+        {
+          "action": "Associer le VLAN voix",
+          "mode": "INTERFACE",
+          "command": "switchport voice vlan <VLAN_VOIX>",
+          "group": "Commutateur catalyst (mode interface)"
+        },
+        {
+          "action": "Activer la fourniture PoE (si supporté)",
+          "mode": "INTERFACE",
+          "command": "power inline auto",
+          "group": "Commutateur catalyst (mode interface)"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Vérifier la présence des VLAN",
+          "mode": "EXEC #",
+          "command": "show vlan brief",
+          "group": ""
+        },
+        {
+          "action": "Vérifier le mode data/voice du port",
+          "mode": "EXEC #",
+          "command": "show interfaces <INTERFACE> switchport",
+          "group": ""
+        },
+        {
+          "action": "Afficher l’alimentation PoE",
+          "mode": "EXEC #",
+          "command": "show power inline",
+          "group": ""
+        },
+        {
+          "action": "Vérifier l’interface",
+          "mode": "EXEC #",
+          "command": "show interfaces <INTERFACE> status",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p41",
+      "chapter": 8,
+      "title": "SIP / CUBE — Dial-peers",
+      "pages": [
+        41
+      ],
+      "infos": [
+        {
+          "text": "SIP : signalisation (5060/5061 usuels) ; RTP : médias.",
+          "warning": false
+        },
+        {
+          "text": "Dial-peer : sélection du chemin d’appel ; CUBE selon licence et plateforme.",
+          "warning": false
+        },
+        {
+          "text": "Ne pas activer debug ccsip messages en production sans contrôle du volume ni précautions de confidentialité. SIP, RTP, codec et sécurité TLS/SRTP se configurent selon l’architecture.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer un dial-peer VoIP",
+          "mode": "GLOBAL",
+          "command": "dial-peer voice <TAG> voip",
+          "group": "Passerelle voix / cube — dial-peer sortant"
+        },
+        {
+          "action": "Définir le motif de numérotation",
+          "mode": "DIAL-PEER",
+          "command": "destination-pattern <MOTIF_NUMERO>",
+          "group": "Passerelle voix / cube — dial-peer sortant"
+        },
+        {
+          "action": "Utiliser SIPv2",
+          "mode": "DIAL-PEER",
+          "command": "session protocol sipv2",
+          "group": "Passerelle voix / cube — dial-peer sortant"
+        },
+        {
+          "action": "Définir la cible SIP",
+          "mode": "DIAL-PEER",
+          "command": "session target ipv4:<IP_CIBLE_SIP>",
+          "group": "Passerelle voix / cube — dial-peer sortant"
+        },
+        {
+          "action": "Sélectionner un codec pris en charge",
+          "mode": "DIAL-PEER",
+          "command": "codec <CODEC_COMPATIBLE>",
+          "group": "Passerelle voix / cube — dial-peer sortant"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher la liste des dial-peers",
+          "mode": "EXEC #",
+          "command": "show dial-peer voice summary",
+          "group": ""
+        },
+        {
+          "action": "Afficher les appels actifs si pris en charge",
+          "mode": "EXEC #",
+          "command": "show call active voice brief",
+          "group": ""
+        },
+        {
+          "action": "Afficher les associations des ports/vlans voix",
+          "mode": "EXEC #",
+          "command": "show interfaces <INTERFACE> switchport",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p42",
+      "chapter": 9,
+      "title": "SPAN — capture locale",
+      "pages": [
+        42
+      ],
+      "infos": [
+        {
+          "text": "Source : port/VLAN observé ; destination : port de capture.",
+          "warning": false
+        },
+        {
+          "text": "La destination peut perdre des paquets si le trafic copié dépasse son débit.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Copier les trames d’un port",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> source interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Choisir un VLAN comme source",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> source vlan <VLAN>",
+          "group": ""
+        },
+        {
+          "action": "Définir le port de capture",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> destination interface <interface>",
+          "group": ""
+        },
+        {
+          "action": "Supprimer une session SPAN",
+          "mode": "GLOBAL",
+          "command": "no monitor session <ID>",
+          "group": ""
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher la configuration d’une session",
+          "mode": "EXEC #",
+          "command": "show monitor session <ID>",
+          "group": ""
+        },
+        {
+          "action": "Afficher toutes les sessions (selon plateforme)",
+          "mode": "EXEC #",
+          "command": "show monitor",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p43",
+      "chapter": 9,
+      "title": "RSPAN — capture distante",
+      "pages": [
+        43
+      ],
+      "infos": [
+        {
+          "text": "VLAN RSPAN : présent sur les switches du chemin et autorisé sur les trunks.",
+          "warning": false
+        },
+        {
+          "text": "Disponibilité et syntaxe de RSPAN variables selon modèle Cisco.",
+          "warning": true
+        }
+      ],
+      "config": [
+        {
+          "action": "Créer le VLAN de transport",
+          "mode": "GLOBAL",
+          "command": "vlan <VLAN_RSPAN>",
+          "group": "Sur les switches du chemin"
+        },
+        {
+          "action": "Le déclarer comme VLAN RSPAN",
+          "mode": "VLAN",
+          "command": "remote-span",
+          "group": "Sur les switches du chemin"
+        },
+        {
+          "action": "Copier le port à observer",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> source interface <interface>",
+          "group": "Sur le switch source"
+        },
+        {
+          "action": "Envoyer la copie au VLAN RSPAN",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> destination remote vlan <VLAN_RSPAN>",
+          "group": "Sur le switch source"
+        },
+        {
+          "action": "Recevoir le flux du VLAN RSPAN",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> source remote vlan <VLAN_RSPAN>",
+          "group": "Sur le switch destination"
+        },
+        {
+          "action": "Envoyer au port de capture",
+          "mode": "GLOBAL",
+          "command": "monitor session <ID> destination interface <interface>",
+          "group": "Sur le switch destination"
+        }
+      ],
+      "verify": [
+        {
+          "action": "Afficher les sessions SPAN/RSPAN",
+          "mode": "EXEC #",
+          "command": "show monitor",
+          "group": ""
+        },
+        {
+          "action": "Afficher les trunks et VLAN autorisés",
+          "mode": "EXEC #",
+          "command": "show interfaces trunk",
+          "group": ""
+        },
+        {
+          "action": "Afficher les VLAN RSPAN (si supporté)",
+          "mode": "EXEC #",
+          "command": "show vlan remote-span",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p44",
+      "chapter": 9,
+      "title": "Diagnostic général — ajout",
+      "pages": [
+        44
+      ],
+      "infos": [
+        {
+          "text": "Contrôles en lecture et tests de connectivité.",
+          "warning": false
+        }
+      ],
+      "config": [],
+      "verify": [
+        {
+          "action": "Afficher la version IOS",
+          "mode": "EXEC #",
+          "command": "show version",
+          "group": ""
+        },
+        {
+          "action": "Afficher les journaux",
+          "mode": "EXEC #",
+          "command": "show logging",
+          "group": ""
+        },
+        {
+          "action": "Afficher la table MAC",
+          "mode": "EXEC #",
+          "command": "show mac address-table",
+          "group": ""
+        },
+        {
+          "action": "Afficher les voisins CDP",
+          "mode": "EXEC #",
+          "command": "show cdp neighbors detail",
+          "group": ""
+        },
+        {
+          "action": "Afficher les voisins LLDP",
+          "mode": "EXEC #",
+          "command": "show lldp neighbors detail",
+          "group": ""
+        },
+        {
+          "action": "Afficher la table ARP",
+          "mode": "EXEC #",
+          "command": "show ip arp",
+          "group": ""
+        },
+        {
+          "action": "Tester une destination IPv4",
+          "mode": "EXEC #",
+          "command": "ping <IP>",
+          "group": ""
+        },
+        {
+          "action": "Tracer un chemin IPv4",
+          "mode": "EXEC #",
+          "command": "traceroute <IP>",
+          "group": ""
+        }
+      ],
+      "memo": []
+    },
+    {
+      "id": "p45",
+      "chapter": 10,
+      "title": "DISTANCES ADMINISTRATIVES",
+      "pages": [
+        45
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "text",
+          "text": "À préfixe identique, la plus faible AD est préférée. Pour transférer un paquet, le préfixe le plus long prime."
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "Source"
+              },
+              {
+                "x": 422,
+                "text": "AD"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Connectée"
+              },
+              {
+                "x": 422,
+                "text": "0"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Statique"
+              },
+              {
+                "x": 422,
+                "text": "1"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Résumé EIGRP"
+              },
+              {
+                "x": 422,
+                "text": "5"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "eBGP"
+              },
+              {
+                "x": 422,
+                "text": "20"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "EIGRP interne"
+              },
+              {
+                "x": 422,
+                "text": "90"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "OSPF"
+              },
+              {
+                "x": 422,
+                "text": "110"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "IS-IS"
+              },
+              {
+                "x": 422,
+                "text": "115"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "RIP"
+              },
+              {
+                "x": 422,
+                "text": "120"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "EIGRP externe"
+              },
+              {
+                "x": 422,
+                "text": "170"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "iBGP"
+              },
+              {
+                "x": 422,
+                "text": "200"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Inutilisable"
+              },
+              {
+                "x": 422,
+                "text": "255"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p46",
+      "chapter": 10,
+      "title": "PORTS / PROTOCOLES IP",
+      "pages": [
+        46
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "PROTOCOLE"
+              },
+              {
+                "x": 298,
+                "text": "PORT / N° IP"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "OSPFv2 / OSPFv3"
+              },
+              {
+                "x": 298,
+                "text": "IP 89"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "EIGRP IPv4 / IPv6"
+              },
+              {
+                "x": 298,
+                "text": "IP 88"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "BGP"
+              },
+              {
+                "x": 298,
+                "text": "TCP 179"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "RIP (IPv4)"
+              },
+              {
+                "x": 298,
+                "text": "UDP 520"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "RIPng (IPv6)"
+              },
+              {
+                "x": 298,
+                "text": "UDP 521"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "VRRP"
+              },
+              {
+                "x": 298,
+                "text": "IP 112"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "IS-IS"
+              },
+              {
+                "x": 298,
+                "text": "CLNS"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "HSRP"
+              },
+              {
+                "x": 298,
+                "text": "UDP 1985"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "SERVICE"
+              },
+              {
+                "x": 298,
+                "text": "PORT"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "SSH"
+              },
+              {
+                "x": 298,
+                "text": "TCP 22"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "DNS"
+              },
+              {
+                "x": 298,
+                "text": "TCP/UDP 53"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "DHCP"
+              },
+              {
+                "x": 298,
+                "text": "UDP 67/68"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "NTP"
+              },
+              {
+                "x": 298,
+                "text": "UDP 123"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "SNMP / traps"
+              },
+              {
+                "x": 298,
+                "text": "UDP 161/162"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "RADIUS"
+              },
+              {
+                "x": 298,
+                "text": "UDP 1812/1813"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "TACACS+"
+              },
+              {
+                "x": 298,
+                "text": "TCP 49"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "POINT DE VIGILANCE"
+        },
+        {
+          "kind": "warning",
+          "text": "Attention : IP 89, IP 88 et IP 112 sont des numéros de protocole, pas des ports TCP/UDP."
+        }
+      ]
+    },
+    {
+      "id": "p47",
+      "chapter": 10,
+      "title": "MASQUES / WILDCARDS",
+      "pages": [
+        47
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "CIDR"
+              },
+              {
+                "x": 212,
+                "text": "MASQUE"
+              },
+              {
+                "x": 383,
+                "text": "WILDCARD"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/8"
+              },
+              {
+                "x": 212,
+                "text": "255.0.0.0"
+              },
+              {
+                "x": 383,
+                "text": "0.255.255.255"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/16"
+              },
+              {
+                "x": 212,
+                "text": "255.255.0.0"
+              },
+              {
+                "x": 383,
+                "text": "0.0.255.255"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/24"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.0"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.255"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/25"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.128"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.127"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/26"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.192"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.63"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/27"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.224"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.31"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/28"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.240"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.15"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/29"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.248"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.7"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/30"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.252"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.3"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "/32"
+              },
+              {
+                "x": 212,
+                "text": "255.255.255.255"
+              },
+              {
+                "x": 383,
+                "text": "0.0.0.0"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "À RETENIR"
+        },
+        {
+          "kind": "text",
+          "text": "• Wildcard = 255.255.255.255 - masque, octet par octet."
+        },
+        {
+          "kind": "text",
+          "text": "• host = une seule adresse (wildcard 0.0.0.0) ; any = toutes les adresses."
+        }
+      ]
+    },
+    {
+      "id": "p48",
+      "chapter": 10,
+      "title": "IPv4 / IPv6",
+      "pages": [
+        48
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "text",
+          "text": "Équivalences de routage"
+        },
+        {
+          "kind": "heading",
+          "text": "POINTS À RETENIR"
+        },
+        {
+          "kind": "text",
+          "text": "• Sur un routeur IOS/IOS XE, ipv6 unicast-routing active le transit IPv6."
+        },
+        {
+          "kind": "text",
+          "text": "• Pas de conversion automatique des commandes IPv4 : les protocoles ont leur configuration IPv6."
+        },
+        {
+          "kind": "text",
+          "text": "• Pour IPv6, les adresses se notent comme un préfixe adresse/longueur , pas comme IPv4 avec"
+        },
+        {
+          "kind": "text",
+          "text": "masque décimal."
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "FONCTION"
+              },
+              {
+                "x": 212,
+                "text": "CÔTÉ IPV4"
+              },
+              {
+                "x": 383,
+                "text": "CÔTÉ IPV6"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Routage statique"
+              },
+              {
+                "x": 212,
+                "text": "ip route"
+              },
+              {
+                "x": 383,
+                "text": "ipv6 route"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "OSPF"
+              },
+              {
+                "x": 212,
+                "text": "OSPFv2, router ospf"
+              },
+              {
+                "x": 383,
+                "text": "OSPFv3, router ospfv3 ou ipv6 router ospf"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "EIGRP classique"
+              },
+              {
+                "x": 212,
+                "text": "router eigrp, network"
+              },
+              {
+                "x": 383,
+                "text": "ipv6 router eigrp, ipv6 eigrp sur interface"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "RIP"
+              },
+              {
+                "x": 212,
+                "text": "RIPv2, router rip"
+              },
+              {
+                "x": 383,
+                "text": "RIPng, ipv6 rip sur interface"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "BGP"
+              },
+              {
+                "x": 212,
+                "text": "address-family ipv4 unicast"
+              },
+              {
+                "x": 383,
+                "text": "address-family ipv6 unicast"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Table de routage"
+              },
+              {
+                "x": 212,
+                "text": "show ip route"
+              },
+              {
+                "x": 383,
+                "text": "show ipv6 route"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Voisins (NDP)"
+              },
+              {
+                "x": 212,
+                "text": "ARP : show ip arp"
+              },
+              {
+                "x": 383,
+                "text": "NDP : show ipv6 neighbors"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "RÉFLEXE AVANT UNE CONFIG IPv6"
+        },
+        {
+          "kind": "text",
+          "text": "Vérifier / activer le routage IPv6"
+        },
+        {
+          "kind": "code",
+          "text": "› ipv6 unicast-routing"
+        },
+        {
+          "kind": "text",
+          "text": "Vérifier adresses et états IPv6"
+        },
+        {
+          "kind": "code",
+          "text": "› show ipv6 interface brief"
+        },
+        {
+          "kind": "text",
+          "text": "Vérifier les routes IPv6"
+        },
+        {
+          "kind": "code",
+          "text": "› show ipv6 route"
+        },
+        {
+          "kind": "heading",
+          "text": "POINT DE VIGILANCE"
+        },
+        {
+          "kind": "warning",
+          "text": "Attention : router ospfv3 et ipv6 router ospf sont deux syntaxes de génération différente. Utilise celle"
+        },
+        {
+          "kind": "text",
+          "text": "supportée par ta version IOS/IOS XE."
+        }
+      ]
+    },
+    {
+      "id": "p49",
+      "chapter": 10,
+      "title": "TRAME, PAQUET, SEGMENT",
+      "pages": [
+        49
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "heading",
+          "text": "ENCAPSULATION : QUI CONTIENT QUOI ?"
+        },
+        {
+          "kind": "text",
+          "text": "• Application : données HTTP, SSH, DNS, DHCP..."
+        },
+        {
+          "kind": "text",
+          "text": "• Transport L4 : TCP = segment, UDP = datagramme. Ports source et destination."
+        },
+        {
+          "kind": "text",
+          "text": "• Réseau L3 : paquet IPv4/IPv6, adresses IP source et destination."
+        },
+        {
+          "kind": "text",
+          "text": "• Liaison L2 : trame Ethernet, MAC source/destination, EtherType, FCS."
+        },
+        {
+          "kind": "text",
+          "text": "• Trame Ethernet : [en-tête Ethernet | paquet IP (ou ARP) | FCS] ."
+        },
+        {
+          "kind": "text",
+          "text": "• Paquet IP : [en-tête IP | TCP / UDP / ICMP / autre] ."
+        },
+        {
+          "kind": "text",
+          "text": "• Segment TCP / datagramme UDP : [en-tête L4 | données applicatives] ."
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "CHAMP"
+              },
+              {
+                "x": 212,
+                "text": "IDENTIFIE"
+              },
+              {
+                "x": 383,
+                "text": "VALEUR TYPIQUE"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "EtherType (L2)"
+              },
+              {
+                "x": 212,
+                "text": "Contenu Ethernet"
+              },
+              {
+                "x": 383,
+                "text": "IPv4 = 0x0800"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Protocol / Next Header (L3)"
+              },
+              {
+                "x": 212,
+                "text": "Protocole dans IP"
+              },
+              {
+                "x": 383,
+                "text": "TCP = 6"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Port TCP/UDP (L4)"
+              },
+              {
+                "x": 212,
+                "text": "Service applicatif"
+              },
+              {
+                "x": 383,
+                "text": "HTTPS = 443"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "POINT DE VIGILANCE"
+        },
+        {
+          "kind": "warning",
+          "text": "Attention : l'en-tête Ethernet et les MAC changent généralement à chaque lien routé. Les adresses IP restent en"
+        },
+        {
+          "kind": "text",
+          "text": "général identiques de bout en bout, sauf traduction (NAT) ou autre traitement."
+        }
+      ]
+    },
+    {
+      "id": "p50",
+      "chapter": 10,
+      "title": "TRAME ETHERNET II / VLAN 802.1Q",
+      "pages": [
+        50
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "heading",
+          "text": "SANS VLAN"
+        },
+        {
+          "kind": "code",
+          "text": "› [MAC dest. 6 o | MAC source 6 o | EtherType 2 o | données/pad 46–1500 o | FCS 4 o]"
+        },
+        {
+          "kind": "text",
+          "text": "• En-tête Ethernet II : 14 octets."
+        },
+        {
+          "kind": "text",
+          "text": "• FCS : 4 octets, contrôle d'erreur."
+        },
+        {
+          "kind": "text",
+          "text": "• Trame Ethernet classique : 64 à 1 518 octets (sans préambule/SFD)."
+        },
+        {
+          "kind": "text",
+          "text": "• MTU Ethernet usuelle : 1 500 octets pour la charge IP."
+        },
+        {
+          "kind": "heading",
+          "text": "AVEC VLAN 802.1Q"
+        },
+        {
+          "kind": "code",
+          "text": "› [MAC dest. 6 o | MAC source 6 o | TAG VLAN 4 o | EtherType 2 o | données | FCS 4 o]"
+        },
+        {
+          "kind": "text",
+          "text": "• Tag VLAN : TPID (2 o) + TCI (2 o)."
+        },
+        {
+          "kind": "text",
+          "text": "• TCI : PCP (3 bits), DEI (1 bit), VLAN ID (12 bits)."
+        },
+        {
+          "kind": "text",
+          "text": "• Trame 802.1Q : jusqu'à 1 522 octets en usage Ethernet standard avec un tag."
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "ETHERTYPE / TPID"
+              },
+              {
+                "x": 298,
+                "text": "TYPE"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "0x0800"
+              },
+              {
+                "x": 298,
+                "text": "IPv4"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "0x86DD"
+              },
+              {
+                "x": 298,
+                "text": "IPv6"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "0x0806"
+              },
+              {
+                "x": 298,
+                "text": "ARP (pas un paquet IP)"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "0x8100"
+              },
+              {
+                "x": 298,
+                "text": "Tag 802.1Q (TPID)"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "POINT DE VIGILANCE"
+        },
+        {
+          "kind": "warning",
+          "text": "Attention : les captures ne montrent pas toujours le FCS. Préambule/SFD (8 o) et intervalle intertrame ne sont"
+        },
+        {
+          "kind": "text",
+          "text": "pas comptés dans les 1 518 octets."
+        }
+      ]
+    },
+    {
+      "id": "p51",
+      "chapter": 10,
+      "title": "PAQUETS IP - IPv4 / IPv6",
+      "pages": [
+        51
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "text",
+          "text": "IPv4 — INTERNET PROTOCOL VERSION 4"
+        },
+        {
+          "kind": "code",
+          "text": "› [En-tête IPv4 : 20–60 octets | données (TCP/UDP/ICMP...) ]"
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "CHAMP"
+              },
+              {
+                "x": 212,
+                "text": "TAILLE"
+              },
+              {
+                "x": 383,
+                "text": "UTILITÉ"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "IP source / destination"
+              },
+              {
+                "x": 212,
+                "text": "4 o chacune"
+              },
+              {
+                "x": 383,
+                "text": "Adresses"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "TTL"
+              },
+              {
+                "x": 212,
+                "text": "1o"
+              },
+              {
+                "x": 383,
+                "text": "Diminue à chaque saut routé"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Protocol"
+              },
+              {
+                "x": 212,
+                "text": "1o"
+              },
+              {
+                "x": 383,
+                "text": "Identifie TCP, UDP, ICMP, OSPF..."
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Total Length"
+              },
+              {
+                "x": 212,
+                "text": "2o"
+              },
+              {
+                "x": 383,
+                "text": "Taille IP totale, en-tête compris"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "ID / Flags / Offset"
+              },
+              {
+                "x": 212,
+                "text": "4o"
+              },
+              {
+                "x": 383,
+                "text": "Fragmentation IPv4"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Header Checksum"
+              },
+              {
+                "x": 212,
+                "text": "2o"
+              },
+              {
+                "x": 383,
+                "text": "Contrôle de l'en-tête IPv4"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "IPv6 — INTERNET PROTOCOL VERSION 6"
+        },
+        {
+          "kind": "code",
+          "text": "› [En-tête fixe : 40 o | Extensions éventuelles | Données ]"
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "CHAMP"
+              },
+              {
+                "x": 212,
+                "text": "TAILLE"
+              },
+              {
+                "x": 383,
+                "text": "UTILITÉ"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "IP source / destination"
+              },
+              {
+                "x": 212,
+                "text": "16 o chacune"
+              },
+              {
+                "x": 383,
+                "text": "Adresses IPv6"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Hop Limit"
+              },
+              {
+                "x": 212,
+                "text": "1o"
+              },
+              {
+                "x": 383,
+                "text": "Équivalent fonctionnel du TTL"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Next Header"
+              },
+              {
+                "x": 212,
+                "text": "1o"
+              },
+              {
+                "x": 383,
+                "text": "Extension suivante ou protocole L4"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "Payload Length"
+              },
+              {
+                "x": 212,
+                "text": "2o"
+              },
+              {
+                "x": 383,
+                "text": "Octets après l'en-tête fixe"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "text",
+          "text": "• Protocol / Next Header : TCP 6 , UDP 17 , ICMPv4 1 , ICMPv6 58 ."
+        },
+        {
+          "kind": "text",
+          "text": "• MTU Ethernet usuelle : 1 500 o pour le paquet IP."
+        },
+        {
+          "kind": "text",
+          "text": "• IPv6 n'a pas de checksum d'en-tête ; la fragmentation n'est pas réalisée par les routeurs IPv6."
+        }
+      ]
+    },
+    {
+      "id": "p52",
+      "chapter": 10,
+      "title": "SEGMENT TCP / DATAGRAMME UDP",
+      "pages": [
+        52
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "heading",
+          "text": "TCP — TRANSMISSION CONTROL PROTOCOL"
+        },
+        {
+          "kind": "text",
+          "text": "• En-tête TCP : 20 à 60 octets (options incluses)."
+        },
+        {
+          "kind": "text",
+          "text": "• Ordre simplifié : [port src. 2 | port dest. 2 | séquence 4 | acquittement 4 | offset+flags 2 |"
+        },
+        {
+          "kind": "text",
+          "text": "fenêtre 2 | checksum 2 | urgent 2 | options 0–40 | données] (tailles en octets)."
+        },
+        {
+          "kind": "table",
+          "rows": [
+            [
+              {
+                "x": 42,
+                "text": "FLAG"
+              },
+              {
+                "x": 298,
+                "text": "UTILITÉ"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "SYN"
+              },
+              {
+                "x": 298,
+                "text": "Ouverture de connexion"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "ACK"
+              },
+              {
+                "x": 298,
+                "text": "Acquittement"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "FIN"
+              },
+              {
+                "x": 298,
+                "text": "Fermeture normale"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "RST"
+              },
+              {
+                "x": 298,
+                "text": "Réinitialisation / refus"
+              }
+            ],
+            [
+              {
+                "x": 42,
+                "text": "PSH"
+              },
+              {
+                "x": 298,
+                "text": "Demande de transmission rapide vers l'application"
+              }
+            ]
+          ]
+        },
+        {
+          "kind": "heading",
+          "text": "UDP — USER DATAGRAM PROTOCOL"
+        },
+        {
+          "kind": "text",
+          "text": "• En-tête UDP : 8 octets fixes."
+        },
+        {
+          "kind": "text",
+          "text": "• [port src. 2 | port dest. 2 | longueur 2 | checksum 2 | données] ."
+        },
+        {
+          "kind": "text",
+          "text": "• Length = en-tête UDP (8 o) + données UDP."
+        },
+        {
+          "kind": "heading",
+          "text": "MTU ≠ MSS"
+        },
+        {
+          "kind": "text",
+          "text": "• MTU Ethernet habituelle : 1 500 o = taille maximale du paquet IP."
+        },
+        {
+          "kind": "text",
+          "text": "• MSS TCP classique IPv4 : 1 460 o (1 500 - 20 IPv4 - 20 TCP)."
+        },
+        {
+          "kind": "text",
+          "text": "• MSS TCP classique IPv6 : 1 440 o (1 500 - 40 IPv6 - 20 TCP)."
+        },
+        {
+          "kind": "text",
+          "text": "• Attention : ces MSS supposent l'absence d'options et de tunneling ; les MTU et MSS réels peuvent"
+        },
+        {
+          "kind": "text",
+          "text": "différer."
+        }
+      ]
+    },
+    {
+      "id": "p53",
+      "chapter": 10,
+      "title": "Référence documentaire",
+      "pages": [
+        53
+      ],
+      "infos": [],
+      "config": [],
+      "verify": [],
+      "memo": [
+        {
+          "kind": "text",
+          "text": "Base : Cisco Command Handbook V13 fourni (75 pages). Réorganisation et reformulation personnelles."
+        },
+        {
+          "kind": "text",
+          "text": "Les commandes de diagnostic général sont des ajouts."
+        },
+        {
+          "kind": "text",
+          "text": "Les syntaxes dépendent du modèle et de la version IOS/IOS XE. Aucun test sur matériel n’a été réalisé."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+// Indicates how this document was opened, not whether the device has Internet access.
+const hostingStatus = document.getElementById('hosting-status');
+const hostingLabel = document.getElementById('hosting-label');
+const isHosted = ['https:', 'http:'].includes(window.location.protocol);
+const isLocal = window.location.protocol === 'file:';
+if (isHosted || isLocal) {
+  hostingLabel.textContent = isHosted ? 'EN LIGNE' : 'HORS LIGNE';
+  hostingStatus.classList.toggle('is-hosted', isHosted);
+  hostingStatus.title = isHosted ? 'Site ouvert depuis un serveur web' : 'Site ouvert depuis un fichier local';
+  hostingStatus.hidden = false;
+}
+
+const data=JSON.parse(document.getElementById('source-data').textContent), topics=data.topics, chapters=data.chapters;
+const $=id=>document.getElementById(id), main=$('main'), search=$('search');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—’]/g,c=>c==='’'?"'":'-');
+const getChapter=id=>chapters.find(c=>c.id===id), getTopic=id=>topics.find(t=>t.id===id), count=t=>t.config.length+t.verify.length, total=topics.reduce((s,t)=>s+count(t),0), pad=n=>String(n).padStart(2,'0');
+const copySvg='<svg class="svgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>', checkSvg='<svg class="svgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>';
+const modes={'EXEC #':'Mode privilégié · #','MODE PRIVILÉGIÉ':'Mode privilégié · #','EXEC >':'Mode utilisateur · >','GLOBAL':'Mode global · (config)#','INTERFACE':'Mode interface · (config-if)#','SOUS-INTERFACE':'Mode sous-interface · (config-subif)#','INTERFACE VLAN':'Mode interface VLAN · (config-if)#','ROUTER':'Mode routage · (config-router)#','LINE':'Mode ligne · (config-line)#','LINE VTY':'Mode ligne VTY · (config-line)#','VLAN':'Mode VLAN · (config-vlan)#','ADDRESS-FAMILY':'Mode address-family','CONFIG / SOUS-MODE':'Configuration / sous-mode'};
+let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('cisco-fieldbook-favorites')||'[]'));}catch(e){}let current='home',filter='all',searching=false,toastTimer;
+function nav(){let h='<div class="navtop"><button class="navlink" data-go="home">⌂ &nbsp; Accueil</button><button class="navlink" data-go="favorites">☆ &nbsp; Favoris <span id="favCount" style="margin-left:auto"></span></button></div><div class="navlabel">BIBLIOTHÈQUE / 10 CHAPITRES</div>';for(const c of chapters){h+=`<details class="chapter" data-chapter="${c.id}" style="--c:${c.color}"><summary><span class="num">${pad(c.id)}</span><span>${esc(c.title)}</span><span class="chev">›</span></summary><button class="navlink" data-go="c${c.id}">Vue du chapitre</button>`;for(const t of topics.filter(t=>t.chapter===c.id))h+=`<button class="navlink" data-go="${t.id}">${esc(t.title)}</button>`;if(c.id===3)h+='<button class="navlink" data-go="p11">Routage inter-VLAN ↗</button>';h+='</details>'} $('nav').innerHTML=h;}
+function updateNav(){document.querySelectorAll('aside .navlink').forEach(el=>{el.classList.toggle('active',!searching&&el.dataset.go===current);if(el.classList.contains('active'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});$('favCount').textContent=favorites.size||'';const t=getTopic(current);let c=t?.chapter||(current.startsWith('c')?Number(current.slice(1)):null);if(c){const d=document.querySelector(`details[data-chapter="${c}"]`);if(d)d.open=true;}}
+function topicCard(t){return `<button class="topiccard" data-go="${t.id}"><span><strong>${esc(t.title)}</strong><small>${count(t)?count(t)+' entrées de commandes':'Mémo de référence'} · PDF p. ${t.pages.join('–')}</small></span><span class="arrow">→</span></button>`;}
+function home(){main.style.setProperty('--accent','#53c8fa');main.innerHTML=`<div class="hero"><div class="eyebrow">Personal engineering library / IOS · IOS XE</div><h1>Cisco <span>Field</span><br>Book.</h1><p>Ton référentiel personnel d'ingénierie réseau. Les commandes, les modes IOS et les vérifications, réunis dans un carnet numérique utilisable hors ligne.</p><div class="stats"><div class="stat"><b>${total}</b><small>Entrées de commandes</small></div><div class="stat"><b>${topics.length}</b><small>Fiches et mémos</small></div><div class="stat"><b>${chapters.length}</b><small>Chapitres</small></div></div></div><div class="headline"><h2>Accès rapide</h2></div><div class="quick">${['p5','p11','p18','p21','p24','p33','p44'].map(id=>`<button data-go="${id}">${esc(getTopic(id).title)}</button>`).join('')}</div><div class="headline"><h2>Bibliothèque technique</h2><span class="submeta">10 domaines</span></div><div class="tiles">${chapters.map(c=>{const ts=topics.filter(t=>t.chapter===c.id);return `<button class="tile" style="--c:${c.color}" data-go="c${c.id}"><span class="index">CHAPITRE ${pad(c.id)}</span><h3>${esc(c.title)}</h3><p>${esc(ts.slice(0,3).map(t=>t.title).join(' · '))}${ts.length>3?'…':''}</p><div class="meta"><span>${ts.length} fiches · ${ts.reduce((a,t)=>a+count(t),0)} commandes</span><span>Explorer →</span></div></button>`}).join('')}</div><div class="note">Source : Cisco Fieldbook Engineering Complet, 53 pages. Contenu repris sans validation sur matériel Cisco.</div>`;}
+function crumb(c){return `<div class="crumb"><button data-go="home">Accueil</button><span>›</span>${c?`<button data-go="c${c.id}">${esc(c.title)}</button>`:''}</div>`;}
+function chapter(c){main.style.setProperty('--accent',c.color);main.innerHTML=crumb(c)+`<div class="pagehead"><div class="eyebrow">Chapitre ${pad(c.id)}</div><h1>${esc(c.title)}</h1></div><div class="topiclist">${topics.filter(t=>t.chapter===c.id).map(topicCard).join('')}${c.id===3?topicCard(getTopic('p11')):''}</div>`;}
+function sectionTitle(n,title){return `<div class="section-title"><span class="n">${n}</span>${title}<span class="line"></span></div>`;}
+function row(r,tag=''){return `<div class="cmdrow"><div class="action">${esc(r.action)}<span class="mode">${esc(modes[r.mode]||r.mode)}${tag?' · '+esc(tag):''}</span></div><code class="code">${esc(r.command)}</code><button class="copy" title="Copier la commande" aria-label="Copier ${esc(r.command)}" data-copy="${esc(r.command)}">${copySvg}</button></div>`;}
+function rows(rs){if(!rs.length)return '<p class="nomatch">Aucune commande de configuration dans cette fiche de diagnostic.</p>';let h='',group=null;for(const r of rs){if(r.group!==group){if(group!==null)h+='</div>';group=r.group;if(group)h+=`<h3 class="group-title">${esc(group)}</h3>`;h+='<div class="commands">'}h+=row(r)}return h+'</div>';}
+function memo(t){let h='<div class="memo">';for(const b of t.memo){if(b.kind==='table'){h+='<div class="tablewrap"><table>'+b.rows.map((r,i)=>'<tr>'+r.map(c=>`<${i===0?'th':'td'}>${esc(c.text)}</${i===0?'th':'td'}>`).join('')+'</tr>').join('')+'</table></div>';}else if(b.kind==='heading')h+=`<h3>${esc(b.text)}</h3>`;else if(b.kind==='code')h+=`<pre>${esc(b.text.replace(/^›\s*/,''))}</pre>`;else h+=`<p class="${b.kind==='warning'?'warn':''}">${esc(b.text)}</p>`;}return h+'</div>';}
+function topic(t){const c=getChapter(t.chapter), i=topics.indexOf(t);main.style.setProperty('--accent',c.color);main.innerHTML=crumb(c)+`<div class="topichead"><div><div class="eyebrow">${pad(c.id)} / ${esc(c.title)}</div><h1>${esc(t.title)}</h1><div class="submeta">${count(t)?count(t)+' entrées de commandes · ':''}PDF p. ${t.pages.join('–')}</div></div><button class="starbig ${favorites.has(t.id)?'on':''}" data-fav="${t.id}" title="${favorites.has(t.id)?'Retirer des favoris':'Ajouter aux favoris'}" aria-label="${favorites.has(t.id)?'Retirer des favoris':'Ajouter aux favoris'}" aria-pressed="${favorites.has(t.id)}">${favorites.has(t.id)?'★':'☆'}</button></div>`+(t.memo.length?memo(t):`<div class="jump"><a href="#infos" data-jump="infos">01 Infos</a><a href="#configuration" data-jump="configuration">02 Configuration</a><a href="#verification" data-jump="verification">03 Vérification</a></div><section class="section" id="infos">${sectionTitle('01','Infos')}<div class="infobox"><ul>${t.infos.map(a=>`<li class="${a.warning?'warn':''}">${esc(a.text)}</li>`).join('')}</ul></div></section><section class="section" id="configuration">${sectionTitle('02','Configuration')}${rows(t.config)}</section><section class="section" id="verification">${sectionTitle('03','Vérification')}${rows(t.verify)}</section>`)+`<div class="prevnext">${i>0?`<button data-go="${topics[i-1].id}">← ${esc(topics[i-1].title)}</button>`:'<span></span>'}${i<topics.length-1?`<button data-go="${topics[i+1].id}">${esc(topics[i+1].title)} →</button>`:''}</div>`;}
+function favPage(){main.style.setProperty('--accent','#f3cf79');main.innerHTML=crumb()+`<div class="pagehead"><div class="eyebrow">Bibliothèque personnelle</div><h1>Favoris</h1><p>Les fiches que tu as marquées d’une étoile.</p></div><div class="topiclist">${topics.filter(t=>favorites.has(t.id)).map(topicCard).join('')||'<div class="empty">Aucun favori. Ouvre une fiche et clique sur l’étoile.</div>'}</div>`;}
+function render(){searching=false;let t=getTopic(current);if(t)topic(t);else if(current==='favorites')favPage();else if(/^c\d+$/.test(current)&&getChapter(Number(current.slice(1))))chapter(getChapter(Number(current.slice(1))));else{current='home';home()}updateNav();document.title=(t?t.title:current==='favorites'?'Favoris':'Cisco Field Book')+' — Engineering Library';}
+function go(id){search.value='';$('clear').hidden=true;filter='all';current=id;render();if(location.hash!=='#'+id)location.hash=id;window.scrollTo(0,0);closeMenu();}
+function runSearch(){let q=search.value.trim();$('clear').hidden=!q;if(!q){render();return;}searching=true;updateNav();main.style.setProperty('--accent','#53c8fa');const words=norm(q).split(/\s+/).filter(Boolean);const match=s=>words.every(w=>norm(s).includes(w));let result=[],n=0;for(const t of topics){const title=match(t.title), meta=t.title+' '+getChapter(t.chapter).title;let rs=[];for(const [key,tag] of [['config','Configuration'],['verify','Vérification']]){if(filter!=='all'&&filter!==key)continue;for(const r of t[key])if(title||match([meta,r.command,r.action,r.mode,modes[r.mode],r.group].join(' ')))rs.push({r,tag});}const textMatch=filter==='all'&&(title||match(t.infos.map(a=>a.text).join(' '))||match(JSON.stringify(t.memo)));if(rs.length||textMatch){result.push({t,rs});n+=rs.length}}main.innerHTML=`<div class="pagehead"><div class="eyebrow">Recherche locale</div><h1>Résultats de recherche</h1><p>${n} entrées de commandes · ${result.length} fiches pour « ${esc(q)} »</p></div><div class="filters">${[['all','Tout'],['config','Configuration'],['verify','Vérification']].map(([id,label])=>`<button class="chip ${filter===id?'active':''}" data-filter="${id}">${label}</button>`).join('')}</div>`+result.map(({t,rs})=>`<div class="result"><button class="resulttitle" style="--c:${getChapter(t.chapter).color}" data-go="${t.id}"><strong>${esc(t.title)} →</strong><span>${esc(getChapter(t.chapter).title)}</span></button>${rs.length?'<div class="commands">'+rs.map(({r,tag})=>row(r,tag)).join('')+'</div>':'<button class="topiccard" data-go="'+t.id+'">Consulter la fiche ou le mémo correspondant →</button>'}</div>`).join('')+(result.length?'':'<div class="empty">Aucun résultat. Essaie un terme plus court, par exemple « ospf », « trunk » ou « ssh ».</div>');}
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2400);}
+async function copyCommand(value,button){let ok=false;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);ok=true;}}catch(e){}if(!ok){const a=document.createElement('textarea');a.value=value;a.style.cssText='position:fixed;left:-1000px;top:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}if(ok){button.innerHTML=checkSvg;button.classList.add('done');toast('Commande copiée');setTimeout(()=>{button.innerHTML=copySvg;button.classList.remove('done')},1300)}else{const range=document.createRange(),code=button.parentElement.querySelector('code');if(code){range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range)}toast('Commande sélectionnée : utilise Ctrl+C.')}}
+function closeMenu(){document.body.classList.remove('menuopen');$('menu').setAttribute('aria-expanded','false');}function toggleMenu(){const on=document.body.classList.toggle('menuopen');$('menu').setAttribute('aria-expanded',String(on));}
+nav();current=location.hash.slice(1)||'home';render();
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1)||'home';if(current!==id){current=id;search.value='';$('clear').hidden=true;render();window.scrollTo(0,0);}});
+search.addEventListener('input',()=>{filter='all';runSearch();window.scrollTo(0,0);});$('clear').addEventListener('click',()=>{search.value='';runSearch();search.focus()});$('menu').addEventListener('click',toggleMenu);$('scrim').addEventListener('click',closeMenu);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-copy],[data-fav],[data-filter],[data-jump]');if(!b)return;if(b.dataset.go){go(b.dataset.go)}else if(b.dataset.copy!==undefined){copyCommand(b.dataset.copy,b)}else if(b.dataset.fav){const id=b.dataset.fav;if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('cisco-fieldbook-favorites',JSON.stringify([...favorites]))}catch(e){}const on=favorites.has(id);b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Retirer des favoris':'Ajouter aux favoris');b.title=on?'Retirer des favoris':'Ajouter aux favoris';updateNav();}else if(b.dataset.filter){filter=b.dataset.filter;runSearch()}else if(b.dataset.jump){e.preventDefault();$(b.dataset.jump)?.scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();search.select()}if(e.key==='Escape'){if(search.value){search.value='';runSearch()}else closeMenu()}});
+</script></body></html>
