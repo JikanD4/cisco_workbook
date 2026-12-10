@@ -438,6 +438,10 @@ aside{left:var(--nav-inset);top:calc(var(--nav-top) + var(--nav-height) + var(--
         {
           "text": "Le mode router varie selon le protocole : se reporter à chaque fiche (OSPF, EIGRP, BGP, RIP...).",
           "warning": true
+        },
+        {
+          "text": "no keepalive : désactive les messages de contrôle de liaison sur les interfaces compatibles ; peut modifier la détection des pannes de liaison.",
+          "warning": true
         }
       ],
       "config": [
@@ -494,6 +498,12 @@ aside{left:var(--nav-inset);top:calc(var(--nav-top) + var(--nav-height) + var(--
           "mode": "INTERFACE",
           "command": "shutdown",
           "group": "Configuration d’interface"
+        },
+        {
+          "action": "Désactiver les messages keepalive sur l’interface",
+          "command": "no keepalive",
+          "mode": "INTERFACE",
+          "group": "Configuration d’interface"
         }
       ],
       "verify": [
@@ -541,6 +551,10 @@ aside{left:var(--nav-inset);top:calc(var(--nav-top) + var(--nav-height) + var(--
         {
           "text": "exec-timeout 0 0 désactive le délai d’inactivité.",
           "warning": true
+        },
+        {
+          "text": "Désactiver HTTP/HTTPS si l’administration Web et les services qui en dépendent ne sont pas utilisés. SSH reste indépendant.",
+          "warning": true
         }
       ],
       "config": [
@@ -567,6 +581,18 @@ aside{left:var(--nav-inset);top:calc(var(--nav-top) + var(--nav-height) + var(--
           "command": "banner motd #<MESSAGE>#",
           "mode": "GLOBAL",
           "group": "Paramètres généraux"
+        },
+        {
+          "action": "Désactiver le serveur HTTP intégré",
+          "command": "no ip http server",
+          "mode": "GLOBAL",
+          "group": "Services Web — désactivation"
+        },
+        {
+          "action": "Désactiver le serveur HTTPS intégré",
+          "command": "no ip http secure-server",
+          "mode": "GLOBAL",
+          "group": "Services Web — désactivation"
         },
         {
           "action": "Entrer dans la configuration de la console physique",
@@ -1503,6 +1529,10 @@ aside{left:var(--nav-inset);top:calc(var(--nav-top) + var(--nav-height) + var(--
         {
           "text": "Root Guard : bloque le port (root-inconsistent) si une BPDU supérieure est reçue. PortFast/BPDU Guard : ports de bord.",
           "warning": true
+        },
+        {
+          "text": "no spanning-tree vlan 1 : désactive STP pour le VLAN 1 en mode PVST+/Rapid-PVST+. À éviter en production : risque de boucle de couche 2 si des chemins redondants existent.",
+          "warning": true
         }
       ],
       "config": [
@@ -1523,6 +1553,15 @@ aside{left:var(--nav-inset);top:calc(var(--nav-top) + var(--nav-height) + var(--
           "mode": "GLOBAL",
           "command": "spanning-tree vlan <VLAN> priority <priorite>",
           "group": "STP / RSTP"
+        },
+        {
+          "action": "Désactiver STP pour le VLAN indiqué (ex. VLAN 1)",
+          "command": "no spanning-tree vlan <VLAN>",
+          "mode": "GLOBAL",
+          "group": "STP / RSTP",
+          "searchAliases": [
+            "no spanning-tree vlan 1"
+          ]
         },
         {
           "action": "Sélectionner un port",
