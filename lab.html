@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Network Lab · Simulateur local</title>
+<link rel="stylesheet" href="assets/crystal-v12.css">
+<link rel="stylesheet" href="assets/net-lab.css">
+<script src="assets/inspection-guard.js"></script>
+</head>
+<body data-wb-theme="emerald">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="defs" aria-hidden="true">
+<defs>
+<symbol id="i-net" viewBox="0 0 32 32"><rect x="11.5" y="3" width="9" height="7.5" rx="2"/><rect x="2" y="21" width="10" height="8" rx="2"/><rect x="20" y="21" width="10" height="8" rx="2"/><path d="M16 10.5v5M7 21v-5.5h18V21"/></symbol>
+<symbol id="i-pc" viewBox="0 0 32 32"><rect x="2.5" y="4.5" width="27" height="18" rx="2.5"/><path d="M3 18h26M13 23l-1 4m7-4 1 4M9 27.5h14M7 9l2.5 2.5L7 14m6 0h4"/></symbol>
+<symbol id="i-linux" viewBox="0 0 32 32"><rect x="5" y="2.5" width="22" height="27" rx="3"/><path d="M5 11h22M5 20h22M9 7h1m-1 8.5h1M9 24.5h1M19 7h4m-4 8.5h4m-4 9h4"/></symbol>
+<symbol id="i-router" viewBox="0 0 32 32"><ellipse cx="16" cy="12" rx="14" ry="8.5"/><path d="M2 12v8c0 11.5 28 11.5 28 0v-8M6 12h6l-2-2m2 2-2 2m16-2h-6l2-2m-2 2 2 2m-6-4V6l-2 1m2-1 2 1m-2 7v4l-2-1m2 1 2-1"/></symbol>
+<symbol id="i-switch" viewBox="0 0 32 32"><path d="M2 16l5-9h18l5 9M9 10h6l-1.6-1.5m9.6 5h-6l1.5-1.5"/><rect x="2" y="16" width="28" height="9" rx="2"/><path d="M6 20v1m4-1v1m4-1v1m4-1v1m5-1h3"/></symbol>
+<symbol id="i-l3" viewBox="0 0 32 32"><rect x="2" y="3" width="28" height="26" rx="6"/><path d="M7 12h18l-3-3m3 3-3 3M25 21H7l3-3m-3 3 3 3M16 7v18"/></symbol>
+<symbol id="i-hub" viewBox="0 0 32 32"><rect x="2" y="17" width="28" height="9" rx="2"/><path d="M16 5v6M7 14v-3h18v3m-9-3v3M6 21h2m4 0h2m4 0h2m4 0h2"/></symbol>
+<symbol id="i-firewall" viewBox="0 0 32 32"><path d="M4 13V5h24v22H4V13h24M4 20h24M12 5v8m8 7v7m-8-7v7m8-22v8m-4 0v7"/></symbol>
+<symbol id="i-pointer" viewBox="0 0 32 32"><path d="M6 4l21 13-10 1-5 9z"/></symbol>
+<symbol id="i-cable" viewBox="0 0 32 32"><path d="M6 3v5m5-5v5M4 8h9v7H4zM8.5 15v7q0 5 5 5h5q5 0 5-5v-6M19 9h9v7h-9zm2-6v6m5-6v6"/></symbol>
+<symbol id="i-ping" viewBox="0 0 32 32"><path d="M3 16h6l4-11 6 22 4-11h6"/></symbol>
+<symbol id="i-save" viewBox="0 0 32 32"><path d="M5 4h17l5 5v19H5zM10 4v8h11V4M10 28V18h12v10"/></symbol>
+<symbol id="i-folder" viewBox="0 0 32 32"><path d="M3 25V6h9l3 4h12v4M3 25l4-11h23l-4 11z"/></symbol>
+<symbol id="i-events" viewBox="0 0 32 32"><path d="M4 8h2m5 0h17M4 16h2m5 0h17M4 24h2m5 0h17"/></symbol>
+<symbol id="i-plus" viewBox="0 0 32 32"><path d="M16 5v22M5 16h22"/></symbol>
+<symbol id="i-home" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M10 5V2m6 3V2m6 3V2M10 27v3m6-3v3m6-3v3M5 10H2m3 6H2m3 6H2m25-12h3m-3 6h3m-3 6h3M10 15l6-5 6 5M12 14v8h8v-8m-5 8v-5h2v5"/></symbol>
+<symbol id="i-power" viewBox="0 0 32 32"><path d="M16 3v12M10 7a11 11 0 1 0 12 0"/></symbol>
+<symbol id="i-trash" viewBox="0 0 32 32"><path d="M4 8h24m-20 0 1 19h14l1-19m-12 0V4h8v4m-6 5v9m4-9v9"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M8 11l5 5-5 5m8 0h7"/></symbol>
+</defs></svg>
+<header class="glass top">
+  <div class="brand"><svg><use href="#i-net"/></svg><div>Network Lab<small>Simulateur local</small></div></div>
+  <div class="project"><input id="project" maxlength="80" aria-label="Nom du projet" value="Mon réseau"><span id="saved">Projet vide</span></div>
+  <div class="group timeline"><button id="undo" aria-label="Annuler" title="Annuler (Ctrl+Z)">↶</button><button id="redo" aria-label="Rétablir" title="Rétablir (Ctrl+Y)">↷</button></div>
+  <nav aria-label="Fichiers">
+    <button id="new" title="Nouveau réseau"><svg><use href="#i-plus"/></svg>Nouveau</button>
+    <button id="open" title="Ouvrir un projet JSON (Ctrl+O)"><svg><use href="#i-folder"/></svg>Ouvrir</button>
+    <button id="save" class="primary" title="Enregistrer le projet JSON (Ctrl+S)"><svg><use href="#i-save"/></svg>Enregistrer</button>
+    <button id="more" class="square" title="Exports, récupération et aide" aria-label="Exports, récupération et aide">•••</button>
+    <a class="home square" href="index.html" title="Accueil Workbook" aria-label="Accueil Workbook"><svg><use href="#i-home"/></svg></a>
+  </nav>
+</header>
+<main>
+<section class="workspace glass" aria-label="Éditeur de réseau">
+  <div class="tools row">
+    <div class="group" id="tools">
+      <button data-tool="pointer" aria-pressed="true" title="Sélectionner et déplacer (Échap)"><svg><use href="#i-pointer"/></svg>Choisir</button>
+      <button data-tool="cable" aria-pressed="false" title="Relier deux équipements (C)"><svg><use href="#i-cable"/></svg>Câble</button>
+      <button data-tool="ping" aria-pressed="false" title="Envoyer un ping (P)"><svg><use href="#i-ping"/></svg>Ping</button>
+    </div>
+    <div class="group zoom">
+      <button id="smaller" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+      <button id="zoom" title="Revenir à la taille initiale">100 %</button>
+      <button id="larger" title="Zoom avant" aria-label="Zoom avant">+</button>
+    </div>
+    <button id="audit" title="Vérifier la connectivité et les voisinages OSPF"><svg><use href="#i-ping"/></svg>Diagnostic</button>
+    <label class="check stepLabel" title="Afficher la première trame après un ping"><input type="checkbox" id="stepMode">Pas à pas</label>
+    <button id="ios" title="Générer les configurations IOS"><svg><use href="#i-terminal"/></svg>IOS</button>
+    <button id="inspect" aria-expanded="false" aria-controls="events" title="Afficher les trames enregistrées"><svg><use href="#i-events"/></svg>Trames <b id="total">0</b></button>
+  </div>
+  <div id="view">
+    <div id="plane">
+      <svg id="wires" aria-label="Câbles"></svg>
+      <div id="nodes"></div><span id="hop" hidden></span>
+      <div class="empty" id="empty"><svg><use href="#i-net"/></svg><h1>Ton réseau commence ici</h1><p>Ajoute un équipement depuis la barre du bas<br>ou fais-le glisser sur le plan.</p></div>
+    </div>
+  </div>
+  <div id="hint" role="status">Sélectionne un équipement ci-dessous pour l’ajouter.</div>
+  <section id="events" hidden aria-label="Capture de trames">
+    <div class="row">
+      <select id="observer" aria-label="Point d’observation"></select>
+      <select id="protocol" aria-label="Protocole"><option value="">Tous les protocoles</option><option>ARP</option><option>OSPF</option><option>NDP</option><option>ICMPv6</option><option>ICMP</option><option>DHCP</option><option>DNS</option><option>HTTP</option><option>HTTPS</option><option>SSH</option><option>TFTP</option></select>
+      <div class="group">
+        <button id="previous" title="Trame précédente" aria-label="Trame précédente">‹</button>
+        <button id="play" title="Lire ou mettre en pause la capture">Lire</button>
+        <button id="next" title="Trame suivante" aria-label="Trame suivante">›</button>
+      </div>
+      <button id="csvFrames" title="Exporter les trames filtrées">CSV</button><button id="clear" title="Effacer la capture sans vider les caches">Effacer</button>
+      <button id="closeEvents" aria-label="Fermer la capture">×</button>
+    </div>
+    <div class="traces"><div id="list"></div><div id="detail"></div></div>
+  </section>
+  <div class="dock" id="palette" aria-label="Ajouter un équipement"></div>
+</section>
+<aside class="glass" id="panel" aria-label="Propriétés"></aside>
+</main>
+<footer><span id="counts"></span><span id="status" role="status">Simulation hors ligne</span></footer>
+<input hidden id="file" type="file" accept=".json,application/json">
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="cancel" aria-label="Fermer">×</button></div><div id="modalBody"></div></dialog>
+<script src="assets/net-core.js"></script>
+<script src="assets/net-cli.js"></script>
+<script src="assets/net-zip.js"></script>
+<script src="assets/net-ios.js"></script>
+<script src="assets/net-stack.js"></script>
+<script src="assets/net-ipv6.js"></script>
+<script src="assets/net-ui.js"></script>
+</body></html>

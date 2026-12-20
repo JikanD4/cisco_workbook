@@ -1,0 +1,26 @@
+/* Workbook Suite V12 — single optical material. Keep text and functional terminals opaque. */
+body[data-wb-theme="azure"]{--wb-mid:239,249,255;--wb-tint:207,233,251;--wb-end:238,249,255;--wb-ink:#173a58;--wb-border:#7296b4;--wb-paper:#edf6fd;--wb-shadow:33,81,135}
+body[data-wb-theme="amber"]{--wb-mid:255,248,235;--wb-tint:247,222,184;--wb-end:255,247,233;--wb-ink:#573619;--wb-border:#aa8a61;--wb-paper:#fff6e9;--wb-shadow:112,77,40}
+body[data-wb-theme="amethyst"]{--wb-mid:249,239,255;--wb-tint:233,207,251;--wb-end:249,238,255;--wb-ink:#39234d;--wb-border:#967ab1;--wb-paper:#f7effc;--wb-shadow:74,27,114}
+body[data-wb-theme="emerald"]{--wb-mid:239,255,245;--wb-tint:207,237,221;--wb-end:240,255,247;--wb-ink:#193f31;--wb-border:#6b9b80;--wb-paper:#eaf8ef;--wb-shadow:24,66,47}
+body[data-wb-theme],body[data-wb-theme="portal"] .choice{--wb-glass:linear-gradient(155deg,rgba(255,255,255,.64) 0%,rgba(var(--wb-mid),.36) 24%,rgba(var(--wb-tint),.27) 58%,rgba(var(--wb-end),.49) 100%);--wb-inner:linear-gradient(145deg,rgba(255,255,255,.40),rgba(var(--wb-tint),.20) 65%,rgba(var(--wb-end),.37));--wb-control:linear-gradient(155deg,rgba(255,255,255,.68),rgba(var(--wb-mid),.32) 42%,rgba(var(--wb-tint),.26) 76%,rgba(var(--wb-end),.52));--wb-glass-shadow:0 14px 36px rgba(var(--wb-shadow),.18),0 3px 9px rgba(var(--wb-shadow),.09),inset 0 1px 1px rgba(255,255,255,.98),inset 1px 0 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(var(--wb-shadow),.18);--wb-blur:blur(2px) saturate(145%)}
+body[data-wb-theme="portal"] .choice.azure{--wb-mid:239,249,255;--wb-tint:207,233,251;--wb-end:238,249,255;--wb-shadow:33,81,135}
+body[data-wb-theme="portal"] .choice.amber{--wb-mid:255,248,235;--wb-tint:247,222,184;--wb-end:255,247,233;--wb-shadow:112,77,40}
+body[data-wb-theme="portal"] .choice.amethyst{--wb-mid:249,239,255;--wb-tint:233,207,251;--wb-end:249,238,255;--wb-shadow:74,27,114}
+body[data-wb-theme="portal"] .choice.emerald{--wb-mid:239,255,245;--wb-tint:207,237,221;--wb-end:240,255,247;--wb-shadow:24,66,47}
+@media screen {
+body[data-wb-theme]:not([data-wb-theme="portal"]) :is(header,aside,.hero,.stat,.tile,.topiccard,.topichead,.infobox,.memo,.commands,.lg-bento-card,.ge-projectbar,.ge-palette,.ge-inspector,.ge-cable,.lg-dock,.u-topo-stat,.glass,.workspace),body[data-wb-theme="portal"] .choice{background:var(--wb-glass);border:1px solid rgba(255,255,255,.90);box-shadow:var(--wb-glass-shadow);backdrop-filter:var(--wb-blur);-webkit-backdrop-filter:var(--wb-blur)}
+body[data-wb-theme]:not([data-wb-theme="portal"]) :is(.tile,.topiccard,.lg-bento-card,.chapter.glass){border-radius:20px;}
+body[data-wb-theme]:not([data-wb-theme="portal"]) :is(.tile,.topiccard,.lg-bento-card,.chapter.glass):hover{background:var(--wb-control);border-color:var(--wb-border);box-shadow:var(--wb-glass-shadow);transform:translateY(-1px)}
+body[data-wb-theme] :is(.chapter summary,.chapter[open] summary,.security-group summary,.security-group[open] summary){background:var(--wb-inner);border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px rgba(255,255,255,.7)}
+body[data-wb-theme] :is(.chapter summary,.security-group summary):hover{background:var(--wb-control)}
+body[data-wb-theme] header .wb-portal-link{background:var(--wb-control);border:1px solid rgba(255,255,255,.92);}
+body[data-wb-theme="amethyst"] :is(.docpath,.example,.note,.result),body[data-wb-theme="emerald"] :is(#properties,.trace,.portrow,.section .tablewrap){background:var(--wb-inner);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px rgba(255,255,255,.7)}
+body[data-wb-theme="amethyst"] :is(.btn,.bar input,.stat),body[data-wb-theme="emerald"] :is(.btn,.navitem){background:var(--wb-control);border:1px solid rgba(255,255,255,.9)}
+body[data-wb-theme="amethyst"] .chapter.glass:before,body[data-wb-theme="amethyst"] .chapter.glass:after{display:none}
+body[data-wb-theme] :is(.tile,.topiccard) p{color:var(--wb-ink)}
+}
+@media screen and (prefers-reduced-transparency:reduce),screen and (prefers-contrast:more){body[data-wb-theme]:not([data-wb-theme="portal"]) :is(header,aside,.hero,.stat,.tile,.topiccard,.topichead,.infobox,.memo,.commands,.lg-bento-card,.ge-projectbar,.ge-palette,.ge-inspector,.ge-cable,.lg-dock,.u-topo-stat,.glass,.workspace){background:var(--wb-paper);border-color:var(--wb-border);backdrop-filter:none;-webkit-backdrop-filter:none}body[data-wb-theme="portal"] .choice{background:#f8fafc;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){body[data-wb-theme] :is(.tile,.topiccard,.chapter,.choice){transition:none;transform:none}}
+
+@media screen and (prefers-contrast:no-preference) and (prefers-reduced-transparency:no-preference){body[data-wb-theme]:not([data-wb-theme="portal"]) header{backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%)}}
